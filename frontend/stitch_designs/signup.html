@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | SACH Legal Assist</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f7f9fb",
+              "tertiary-container": "#d3ceef",
+              "secondary": "#506076",
+              "tertiary-fixed": "#d3ceef",
+              "surface-variant": "#d9e4ea",
+              "on-tertiary-fixed-variant": "#504e69",
+              "on-surface": "#2a3439",
+              "surface-container": "#e8eff3",
+              "on-primary-container": "#38527b",
+              "on-secondary-container": "#435368",
+              "error-dim": "#4e0309",
+              "background": "#f7f9fb",
+              "on-secondary-fixed": "#314055",
+              "on-primary-fixed-variant": "#425c85",
+              "on-background": "#2a3439",
+              "tertiary": "#5f5c78",
+              "inverse-surface": "#0b0f10",
+              "error": "#9f403d",
+              "primary-dim": "#39537c",
+              "outline-variant": "#a9b4b9",
+              "on-tertiary-fixed": "#34314b",
+              "surface-dim": "#cfdce3",
+              "surface-container-high": "#e1e9ee",
+              "on-secondary": "#f7f9ff",
+              "primary-container": "#d6e3ff",
+              "tertiary-dim": "#53506b",
+              "surface-container-highest": "#d9e4ea",
+              "inverse-on-surface": "#9a9d9f",
+              "secondary-container": "#d3e4fe",
+              "on-error": "#fff7f6",
+              "on-surface-variant": "#566166",
+              "primary-fixed-dim": "#bfd5ff",
+              "on-error-container": "#752121",
+              "secondary-dim": "#44546a",
+              "primary-fixed": "#d6e3ff",
+              "on-primary-fixed": "#254067",
+              "secondary-fixed": "#d3e4fe",
+              "on-primary": "#f6f7ff",
+              "surface": "#f7f9fb",
+              "on-secondary-fixed-variant": "#4d5d73",
+              "error-container": "#fe8983",
+              "on-tertiary": "#fcf7ff",
+              "surface-container-low": "#f0f4f7",
+              "tertiary-fixed-dim": "#c5c0e0",
+              "outline": "#717c82",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed-dim": "#c5d6f0",
+              "primary": "#455f88",
+              "on-tertiary-container": "#47445f",
+              "surface-tint": "#455f88",
+              "inverse-primary": "#b3cdfd"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #f7f9fb;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      /* Hide navigation on task-focused screens as per instructions */
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface min-h-screen flex flex-col items-center">
+<!-- TopAppBar Fragment - Mapped from Shared Components JSON -->
+<header class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<button class="active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[#455f88]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-manrope font-black text-2xl tracking-tighter text-[#455f88]">SACH</div>
+<div class="w-6"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="w-full max-w-md px-6 pt-32 pb-12 flex flex-col flex-1">
+<!-- Brand Identity: "S" Logo -->
+<div class="flex justify-center mb-10">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-dim flex items-center justify-center shadow-[0_8px_24px_-4px_rgba(42,52,57,0.12)]">
+<span class="font-headline font-extrabold text-3xl text-on-primary">S</span>
+</div>
+</div>
+<!-- Heading Section -->
+<div class="text-center mb-12">
+<h1 class="font-headline font-extrabold text-3xl tracking-tight text-on-surface mb-3">Create an Account</h1>
+<p class="font-body text-on-surface-variant leading-relaxed px-4">Join SACH to get the legal support you deserve.</p>
+</div>
+<!-- Registration Form -->
+<form class="space-y-6" onsubmit="return false;">
+<div class="space-y-4">
+<!-- Full Name -->
+<div class="group">
+<label class="block text-xs font-semibold uppercase tracking-wider text-outline mb-2 ml-4">Full Name</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 rounded-xl px-5 py-4 text-on-surface placeholder:text-outline-variant transition-all focus:bg-surface-container-lowest" placeholder="e.g. Rahul Sharma" type="text"/>
+</div>
+</div>
+<!-- Phone or Email -->
+<div class="group">
+<label class="block text-xs font-semibold uppercase tracking-wider text-outline mb-2 ml-4">Phone or Email</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 rounded-xl px-5 py-4 text-on-surface placeholder:text-outline-variant transition-all focus:bg-surface-container-lowest" placeholder="Enter your mobile or email" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div class="group">
+<label class="block text-xs font-semibold uppercase tracking-wider text-outline mb-2 ml-4">Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 rounded-xl px-5 py-4 text-on-surface placeholder:text-outline-variant transition-all focus:bg-surface-container-lowest" placeholder="Create a strong password" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim text-on-primary font-headline font-bold py-4 rounded-full shadow-[0_8px_24px_-4px_rgba(69,95,136,0.25)] active:scale-95 transition-transform mt-4">
+                Sign Up
+            </button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center my-10">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="flex-shrink mx-4 text-xs font-semibold text-outline-variant uppercase tracking-widest">Or continue with</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<!-- Social Sign In -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant/10 rounded-xl py-3.5 shadow-sm active:scale-95 transition-all">
+<img alt="Google" class="w-5 h-5" data-alt="Google company logo icon colorful minimalist white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqpYvyc2Jh-a5bJb3TwHCuJxd-3ACpgrgkIQEpbNn1CA2cwU2Q0xE-1yfb4kwnmndunL91MkXKyg9zpQOUj59H1KO6WaxxZ6JytaKM0-HUOhJu4KyyOx8ptc7tZvG-2MtEVLrvJeoQdiZ8D9KrLPtDwqO0XP5pyeKfornA3U1E-YpbkrX8PoZmWah-GeDeIJaBkr7tS-SRh7eVHzmWXh-HneNY4fT1uq71Nowq9anYvgGBiGAKsB1bMjhIXeS2Xz_cuSP-MYaZ2b11"/>
+<span class="font-label font-semibold text-sm text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant/10 rounded-xl py-3.5 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="apple">ios</span>
+<span class="font-label font-semibold text-sm text-on-surface">Apple</span>
+</button>
+</div>
+<!-- Footer Links -->
+<div class="mt-12 text-center pb-8">
+<p class="text-sm text-on-surface-variant font-medium">
+                Already have an account? 
+                <a class="text-primary font-bold ml-1 hover:underline" href="#">Sign in</a>
+</p>
+</div>
+<!-- Terms -->
+<div class="mt-auto text-center px-8">
+<p class="text-[11px] leading-relaxed text-outline">
+                By signing up, you agree to SACH's 
+                <a class="underline" href="#">Terms of Service</a> and 
+                <a class="underline" href="#">Privacy Policy</a>.
+            </p>
+</div>
+</main>
+<!-- Visual Anchor / Decorative Element -->
+<div class="fixed -bottom-32 -left-32 w-64 h-64 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="fixed -top-32 -right-32 w-64 h-64 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
+</body></html>

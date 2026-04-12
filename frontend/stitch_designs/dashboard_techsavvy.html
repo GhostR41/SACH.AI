@@ -1,0 +1,255 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SACH Dashboard - Tech-Savvy Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#ffb68c",
+              "primary": "#005ab4",
+              "surface-dim": "#d8dae3",
+              "on-primary-fixed-variant": "#00458d",
+              "surface": "#f9f9ff",
+              "primary-container": "#0873df",
+              "on-background": "#181c22",
+              "tertiary-container": "#bd5700",
+              "secondary-fixed-dim": "#afc7f7",
+              "on-primary-fixed": "#001b3e",
+              "surface-container-low": "#f2f3fd",
+              "on-tertiary": "#ffffff",
+              "inverse-on-surface": "#eff0fa",
+              "secondary-container": "#b7cfff",
+              "outline": "#717785",
+              "on-secondary-container": "#405882",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#aac7ff",
+              "tertiary-fixed": "#ffdbc9",
+              "surface-bright": "#f9f9ff",
+              "background": "#f9f9ff",
+              "outline-variant": "#c1c6d5",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "surface-variant": "#e0e2ec",
+              "surface-container-highest": "#e0e2ec",
+              "on-secondary-fixed": "#001b3e",
+              "secondary": "#465f89",
+              "on-primary": "#ffffff",
+              "tertiary": "#964400",
+              "on-tertiary-fixed": "#321200",
+              "on-primary-container": "#fefcff",
+              "surface-container": "#ecedf7",
+              "secondary-fixed": "#d6e3ff",
+              "inverse-primary": "#aac7ff",
+              "on-tertiary-container": "#fffbff",
+              "primary-fixed": "#d6e3ff",
+              "on-surface": "#181c22",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "surface-tint": "#005db8",
+              "surface-container-high": "#e6e8f1",
+              "on-secondary-fixed-variant": "#2e4770",
+              "on-tertiary-fixed-variant": "#763400",
+              "inverse-surface": "#2d3038"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tech-grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, #e0e2ec 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-white dark:bg-slate-900 z-50 shadow-sm border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 h-16 w-full font-inter antialiased">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" class="" data-alt="Close up portrait of a young professional man with short dark hair and a friendly expression, soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7dDznMkfYm8CPBPqn_IC50iQum-Nhd9Ttcu_Y7DnWG2nluc6fgqspWF0BX1lQu9wj5ToZxlfwNhwHhWaXtymKCxEW6jfDXxhqWG3fb54Z7C2Kj7e_j1kIj_orxXFc3hitlFjspAFA7Nx7VnZMfDP_ka4Ys7io8QTvXwWfRvRXXStPKgz0S4qQt2cSQm5LbtoX8JdDpLq9r2KuEehdfBHXJ710E02rZelszbNTBrE2fhfeBw2FwkF_ex91Ho3K4BhUdgG448rfq_gk" style="">
+</div>
+<span class="text-xl font-bold tracking-tight text-blue-600 dark:text-blue-400" style="">SACH</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold flex items-center gap-1" style=""><span class="material-symbols-outlined text-sm" style="">terminal</span></div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-full active:opacity-70 bg-slate-100 dark:bg-slate-800" style="" title="Change Theme">
+<span class="material-symbols-outlined" style="">palette</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-28 px-4 max-w-md mx-auto space-y-4 tech-grid-pattern min-h-screen">
+<!-- Welcome Section -->
+<section class="py-4">
+<h1 class="text-3xl font-extrabold tracking-tight text-on-background leading-tight" style="">
+                Good morning, <span class="text-primary" style="">Rahul</span>
+</h1>
+<p class="text-on-surface-variant text-sm mt-1 flex items-center gap-2" style="">
+<span class="material-symbols-outlined text-[16px]" style="">sync</span>
+                System: Sync</p>
+</section>
+<!-- Next Step Guidance -->
+<div class="bg-primary-container text-on-primary-container p-5 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-lg" style="">bolt</span>
+<span class="text-xs font-bold uppercase tracking-wider" style="">Next Step</span>
+</div>
+<h3 class="text-lg font-bold mb-1" style="">Verify Your Recent Appeal</h3>
+<p class="text-sm opacity-90 mb-4" style="">Case #882-TA is awaiting a digital signature to proceed to final review.</p>
+<button class="w-full bg-white text-primary font-bold py-2.5 rounded-lg text-sm active:scale-95 transition-transform" style="">
+                    Execute Action
+                </button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-9xl" style="">rocket_launch</span>
+</div>
+</div>
+<!-- Bento Grid Actions -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Earnings Hub -->
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-xs font-bold text-outline uppercase tracking-tighter" style="">Earnings Hub</p>
+<h2 class="text-2xl font-bold text-on-background" style="">₹ 2,412.50</h2>
+</div>
+<div class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-[10px] font-bold" style="">
+                        +14.2%
+                    </div>
+</div>
+<div class="h-12 w-full mt-2 flex items-end gap-1">
+<div class="flex-1 bg-primary-container/20 rounded-t h-[40%]"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[60%]"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[45%]"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[70%]"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[90%]"></div>
+<div class="flex-1 bg-primary-container h-[75%]"></div>
+<div class="flex-1 bg-primary-container h-[85%]"></div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-sm font-medium">
+<span class="text-on-surface-variant" style="">View Breakdown</span>
+<span class="material-symbols-outlined text-primary" style="">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Hidden Restriction Check -->
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2" style="">security</span>
+<p class="text-[11px] font-bold text-outline uppercase" style="">Health Check</p>
+<h3 class="font-bold text-sm mt-1" style="">Restriction Scan</h3>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-xs font-bold text-green-600" style="">All Clear</span>
+</div>
+</div>
+<!-- Document Vault -->
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-tertiary mb-2" style="">folder_zip</span>
+<p class="text-[11px] font-bold text-outline uppercase" style="">Archive</p>
+<h3 class="font-bold text-sm mt-1" style="">Case History</h3>
+</div>
+<div class="mt-4 text-xs font-medium text-on-surface-variant" style="">
+                        12 Files · 4.2 MB
+                    </div>
+</div>
+</div>
+<!-- Transparency Request -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary text-3xl" style="">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-bold text-sm" style="">Appeal Generator</h3>
+<p class="text-xs text-on-surface-variant" style="">AI-powered legal drafting</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" style="">arrow_forward_ios</span>
+</div>
+<!-- Data Rich List -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+<span class="text-[10px] font-black uppercase tracking-widest text-outline" style="">Recent Transactions</span>
+<span class="material-symbols-outlined text-sm" style="">filter_list</span>
+</div>
+<div class="divide-y divide-slate-100">
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">account_balance</span>
+</div>
+<div>
+<p class="text-xs font-bold" style="">Standard Transfer</p>
+<p class="text-[10px] text-outline" style="">24 Oct, 09:12</p>
+</div>
+</div>
+<span class="text-xs font-bold text-on-surface" style="">+$450.00</span>
+</div>
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">receipt_long</span>
+</div>
+<div>
+<p class="text-xs font-bold" style="">Platform Fee Reversal</p>
+<p class="text-[10px] text-outline" style="">22 Oct, 14:05</p>
+</div>
+</div>
+<span class="text-xs font-bold text-green-600" style="">+$12.40</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-2xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined" style="">home</span>
+<span class="text-[11px] font-medium font-inter" style="">Home</span>
+</a>
+<!-- Cases -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined" style="">gavel</span>
+<span class="text-[11px] font-medium font-inter" style="">Cases</span>
+</a>
+<!-- Documents -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined" style="">description</span>
+<span class="text-[11px] font-medium font-inter" style="">Documents</span>
+</a>
+<!-- Support -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150" href="#" style="">
+<span class="material-symbols-outlined" style="">contact_support</span>
+<span class="text-[11px] font-medium font-inter" style="">Support</span>
+</a>
+</nav>
+</body></html>

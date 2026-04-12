@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SACH - Help &amp; Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed": "#321200",
+              "surface-variant": "#e0e2ec",
+              "on-primary-container": "#fefcff",
+              "on-error-container": "#93000a",
+              "surface": "#f9f9ff",
+              "outline": "#717785",
+              "on-tertiary-container": "#fffbff",
+              "on-secondary-fixed": "#001b3e",
+              "tertiary-fixed": "#ffdbc9",
+              "surface-container-high": "#e6e8f1",
+              "on-secondary-container": "#405882",
+              "surface-bright": "#f9f9ff",
+              "error": "#ba1a1a",
+              "background": "#f9f9ff",
+              "outline-variant": "#c1c6d5",
+              "secondary-container": "#b7cfff",
+              "primary-fixed": "#d6e3ff",
+              "tertiary": "#964400",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#aac7ff",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#d6e3ff",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#465f89",
+              "on-background": "#181c22",
+              "surface-dim": "#d8dae3",
+              "primary": "#005ab4",
+              "on-primary-fixed": "#001b3e",
+              "on-surface": "#181c22",
+              "on-error": "#ffffff",
+              "tertiary-container": "#bd5700",
+              "inverse-on-surface": "#eff0fa",
+              "secondary-fixed-dim": "#afc7f7",
+              "surface-tint": "#005db8",
+              "surface-container-highest": "#e0e2ec",
+              "on-tertiary-fixed-variant": "#763400",
+              "on-secondary-fixed-variant": "#2e4770",
+              "surface-container-low": "#f2f3fd",
+              "surface-container": "#ecedf7",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#2d3038",
+              "on-surface-variant": "#414753",
+              "primary-container": "#0873df",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#00458d",
+              "tertiary-fixed-dim": "#ffb68c"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased">
+<!-- TopAppBar -->
+<header class="flex items-center w-full px-4 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 font-inter antialiased sticky top-0 z-50">
+<button class="mr-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white">Help &amp; Support</h1>
+</header>
+<main class="max-w-2xl mx-auto px-4 pt-6 pb-24 space-y-6">
+<!-- Search Section -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full bg-surface-container border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary text-on-surface-variant font-medium placeholder-outline" placeholder="How can we help you?" type="text"/>
+</div>
+<!-- Featured Actions Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-1 bg-primary-container rounded-2xl p-4 text-on-primary-container flex flex-col justify-between aspect-square transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+<div>
+<p class="font-bold">Contact Support</p>
+<p class="text-xs opacity-90">Live Chat &amp; Email</p>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-high rounded-2xl p-4 flex flex-col justify-between aspect-square border border-outline-variant transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="help">help</span>
+<div>
+<p class="font-bold text-on-surface">FAQ</p>
+<p class="text-xs text-on-surface-variant">Quick Answers</p>
+</div>
+</div>
+</div>
+<!-- Section: Support Categories -->
+<section class="space-y-3">
+<h2 class="text-sm font-extrabold uppercase tracking-wider text-outline px-1">Support Categories</h2>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30">
+<!-- FAQ Row -->
+<button class="w-full flex items-center gap-4 p-5 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="help">help</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-on-surface">FAQ</p>
+<p class="text-xs text-on-surface-variant">Common legal and app questions</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<div class="h-px bg-outline-variant/20 mx-5"></div>
+<!-- Legal Counsel Row -->
+<button class="w-full flex items-center gap-4 p-5 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-on-surface">Legal Counsel</p>
+<p class="text-xs text-on-surface-variant">Expert professional advice</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<div class="h-px bg-outline-variant/20 mx-5"></div>
+<!-- Community Forum Row -->
+<button class="w-full flex items-center gap-4 p-5 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="group">group</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-on-surface">Community Forum</p>
+<p class="text-xs text-on-surface-variant">Connect with fellow gig workers</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Section: System & Feedback -->
+<section class="space-y-3">
+<h2 class="text-sm font-extrabold uppercase tracking-wider text-outline px-1">System</h2>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30">
+<!-- Report Row -->
+<button class="w-full flex items-center gap-4 p-5 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-xl bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="bug_report">bug_report</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-on-surface">Report an Issue</p>
+<p class="text-xs text-on-surface-variant">Something isn't working right</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Promotion Card -->
+<div class="relative overflow-hidden rounded-2xl bg-on-background p-6 text-white shadow-xl">
+<div class="relative z-10 flex flex-col gap-2">
+<p class="text-xs font-bold uppercase text-primary-fixed-dim">Premium Assistance</p>
+<h3 class="text-xl font-bold">24/7 Legal Guard</h3>
+<p class="text-sm opacity-80 leading-relaxed max-w-[200px]">Get immediate access to lawyers for any work-related dispute.</p>
+<button class="mt-4 w-fit px-6 py-2 bg-primary text-white font-bold rounded-lg hover:brightness-110 transition-all">
+                    Upgrade Now
+                </button>
+</div>
+<!-- Decorative image overlay -->
+<div class="absolute -right-4 -bottom-4 w-32 h-32 opacity-20">
+<img class="w-full h-full object-contain" data-alt="stylized representation of a judge's gavel with modern sleek lines and glow effects in blue and gold" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNXk7ANgTsrCsobu8ox-4Jpd_fE08eIBzVsG646zzj2mGukTtHStOzysZvhHCvBYGMkhX3pdUI5lw7hp_guX9eWsfprYrh0jA-Qe08Jb7DhzyylzFAfP35r9NIXb1I9UusFvwXCUhIkw8Eiv-vWX72GT8CfDCud9zE3CejoBDwSZc_YevOjIjr4RdHBvzuCMFKgSLEqMdAalVBAw_LrPKTjih-fgmF5pCOxUlfDLZ5VjPmYSb0vZb2jsBshUCNbqwLNxGrSLocrvbR"/>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-lg font-inter text-xs font-medium">
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span>Cases</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Documents</span>
+</button>
+<!-- ACTIVE TAB: Profile (since Help & Support is a subpage of Profile) -->
+<button class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-xl px-3 py-1 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Vault - SACH Legal Assist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#a855f7", // Neon Purple from reference
+              "secondary": "#3b82f6", // Vibrant Blue
+              "background": "#0a0a0c", // Deep Midnight from reference
+              "surface": "rgba(20, 20, 25, 0.7)",
+              "on-background": "#ffffff",
+              "on-surface": "#f1f5f9",
+              "on-surface-variant": "#94a3b8",
+              "outline-variant": "rgba(168, 85, 247, 0.2)",
+              "primary-container": "rgba(168, 85, 247, 0.15)",
+              "on-primary-container": "#f3e8ff",
+              "outline": "#475569"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        
+        .tech-grid-pattern {
+            background-color: #0a0a0c;
+            background-image: radial-gradient(circle at 1px 1px, rgba(168, 85, 247, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .border-vibrant-purple {
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+
+        .border-vibrant-blue {
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 tech-grid-pattern">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full border-b bg-[#0a0a0c]/80 backdrop-blur-md border-white/10 z-50 transition-colors duration-200 font-inter antialiased">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-400 hover:bg-white/5 rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-bold text-primary tracking-tight">SACH Legal Assist</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:bg-white/5 rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary text-xs font-bold">
+                    JD
+                </div>
+</div>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-8 max-w-screen-2xl mx-auto space-y-8">
+<!-- Page Header -->
+<section class="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-1">
+<h2 class="text-3xl font-extrabold tracking-tight text-white">Document Vault</h2>
+<p class="text-on-surface-variant">View your letters, evidence, and past actions.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative flex-grow md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none transition-all text-white placeholder-slate-500" placeholder="Search documents or cases..." type="text"/>
+</div>
+<button class="p-2.5 bg-white/5 text-slate-300 border border-white/10 rounded-xl hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</section>
+<!-- Case History Bento Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Active Timeline Preview -->
+<div class="lg:col-span-2 glass-card border-vibrant-blue glow-blue rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-secondary/20 text-secondary border border-secondary/30 rounded-lg">
+<span class="material-symbols-outlined">folder_shared</span>
+</div>
+<div>
+<h3 class="font-bold text-lg leading-none text-white">Case History</h3>
+<p class="text-xs text-on-surface-variant mt-1">Appeal #9822-SACH • Active</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary text-white text-xs font-bold rounded-full shadow-lg shadow-secondary/20">IN PROGRESS</span>
+</div>
+<div class="relative space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-white/10">
+<!-- Step 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary border-4 border-background z-10"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<h4 class="font-semibold text-on-surface">Appeal Generated</h4>
+<p class="text-sm text-on-surface-variant">Automated legal letter drafted for Case ID 882</p>
+</div>
+<time class="text-xs font-medium text-slate-500">Today, 09:42 AM</time>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white/20 border-4 border-background z-10"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 opacity-60">
+<div>
+<h4 class="font-semibold text-on-surface">Evidence Review</h4>
+<p class="text-sm text-on-surface-variant">Waiting for user verification of attachment files</p>
+</div>
+<time class="text-xs font-medium text-slate-500">Oct 24, 2023</time>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats/Action Card -->
+<div class="glass-card border-vibrant-purple glow-purple rounded-xl p-6 flex flex-col justify-between relative overflow-hidden bg-primary/10">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold mb-2 text-white">Vault Statistics</h3>
+<div class="space-y-4 mt-6">
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="text-on-surface-variant text-sm">Total Documents</span>
+<span class="text-lg font-bold text-white">24</span>
+</div>
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="text-on-surface-variant text-sm">Storage Used</span>
+<span class="text-lg font-bold text-white">12.4 MB</span>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full py-3 bg-primary text-white font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add</span>
+                    Upload Evidence
+                </button>
+<div class="absolute -bottom-6 -right-6 opacity-10 scale-150 text-primary">
+<span class="material-symbols-outlined text-9xl">inventory_2</span>
+</div>
+</div>
+</section>
+<!-- Document Sections -->
+<div class="space-y-10">
+<!-- Recent Documents -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-bold flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                        Recent Documents
+                    </h3>
+<button class="text-sm font-semibold text-primary hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Doc Card 1 -->
+<div class="glass-card border-white/5 rounded-xl p-4 hover:border-primary/40 hover:bg-white/10 transition-all group">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-primary/10 text-primary border border-primary/20 rounded-lg">
+<span class="material-symbols-outlined">description</span>
+</div>
+<span class="px-2 py-0.5 bg-secondary/20 text-secondary text-[10px] font-bold rounded uppercase border border-secondary/30">Generated</span>
+</div>
+<h4 class="font-bold text-on-surface truncate">Legal_Appeal_v2.pdf</h4>
+<div class="flex gap-4 mt-2 text-xs text-on-surface-variant font-medium">
+<span>Oct 26, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">laptop</span> Web App</span>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/10">
+<button class="flex-1 py-2 text-xs font-bold text-white bg-primary/20 border border-primary/40 rounded-lg hover:bg-primary/40 transition-colors">Open</button>
+<button class="p-2 text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">share</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Doc Card 2 -->
+<div class="glass-card border-white/5 rounded-xl p-4 hover:border-secondary/40 hover:bg-white/10 transition-all group">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-secondary/10 text-secondary border border-secondary/20 rounded-lg">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<span class="px-2 py-0.5 bg-white/10 text-slate-300 text-[10px] font-bold rounded uppercase border border-white/20">Awaiting Response</span>
+</div>
+<h4 class="font-bold text-on-surface truncate">Case_Evidence_Summary</h4>
+<div class="flex gap-4 mt-2 text-xs text-on-surface-variant font-medium">
+<span>Oct 25, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">smartphone</span> Mobile</span>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/10">
+<button class="flex-1 py-2 text-xs font-bold text-white bg-secondary/20 border border-secondary/40 rounded-lg hover:bg-secondary/40 transition-colors">Open</button>
+<button class="p-2 text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">share</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Doc Card 3 -->
+<div class="glass-card border-white/5 rounded-xl p-4 hover:border-primary/40 hover:bg-white/10 transition-all group">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-white/5 text-slate-400 border border-white/10 rounded-lg">
+<span class="material-symbols-outlined">edit_document</span>
+</div>
+<span class="px-2 py-0.5 bg-white/5 text-slate-400 text-[10px] font-bold rounded uppercase border border-white/10">Draft</span>
+</div>
+<h4 class="font-bold text-on-surface truncate">Response_Letter_Template</h4>
+<div class="flex gap-4 mt-2 text-xs text-on-surface-variant font-medium">
+<span>Oct 24, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">laptop</span> Web App</span>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/10">
+<button class="flex-1 py-2 text-xs font-bold text-white bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-colors">Edit</button>
+<button class="p-2 text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">restore</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Evidence Section (Asymmetric / Higher Density) -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-bold flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-secondary">attach_file</span>
+                        Evidence &amp; Attachments
+                    </h3>
+</div>
+<div class="glass-card border-white/10 rounded-2xl p-6 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-on-surface-variant uppercase border-b border-white/10">
+<tr>
+<th class="px-4 py-3 font-bold">Document Name</th>
+<th class="px-4 py-3 font-bold">Type</th>
+<th class="px-4 py-3 font-bold">Upload Date</th>
+<th class="px-4 py-3 font-bold">Status</th>
+<th class="px-4 py-3 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-4 font-semibold text-on-surface">Passport_Scan_Copy.jpg</td>
+<td class="px-4 py-4 text-on-surface-variant">Image</td>
+<td class="px-4 py-4 text-on-surface-variant/60">Oct 12, 2023</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1 text-emerald-400 font-bold text-[11px] uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Verified
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-full transition-all"><span class="material-symbols-outlined text-lg">download</span></button>
+<button class="p-2 text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-full transition-all"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-4 font-semibold text-on-surface">Contract_Agreement_Final.pdf</td>
+<td class="px-4 py-4 text-on-surface-variant">PDF Document</td>
+<td class="px-4 py-4 text-on-surface-variant/60">Oct 08, 2023</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1 text-amber-400 font-bold text-[11px] uppercase">
+<span class="material-symbols-outlined text-sm">pending</span>
+                                            Scanning
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-full transition-all"><span class="material-symbols-outlined text-lg">download</span></button>
+<button class="p-2 text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-full transition-all"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-4 font-semibold text-on-surface">Evidence_Photos_Bundle.zip</td>
+<td class="px-4 py-4 text-on-surface-variant">Archive</td>
+<td class="px-4 py-4 text-on-surface-variant/60">Sep 28, 2023</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1 text-emerald-400 font-bold text-[11px] uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Verified
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-full transition-all"><span class="material-symbols-outlined text-lg">download</span></button>
+<button class="p-2 text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-full transition-all"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#0a0a0c]/90 backdrop-blur-md border-t border-white/5 shadow-[0_-2px_15px_rgba(0,0,0,0.8)] rounded-t-2xl">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[11px] font-medium font-inter">Home</span>
+</a>
+<!-- Cases -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="text-[11px] font-medium font-inter">Cases</span>
+</a>
+<!-- Documents (Active) -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary/10 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[11px] font-medium font-inter">Documents</span>
+</a>
+<!-- Support -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-[11px] font-medium font-inter">Support</span>
+</a>
+</nav>
+<!-- FAB for quick action -->
+</body></html>

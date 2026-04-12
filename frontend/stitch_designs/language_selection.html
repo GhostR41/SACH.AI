@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SACH - Choose Your Language</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#ffdbc9",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e6e8f1",
+              "secondary-fixed": "#d6e3ff",
+              "primary": "#005ab4",
+              "surface-container-highest": "#e0e2ec",
+              "surface": "#f9f9ff",
+              "on-tertiary-fixed": "#321200",
+              "on-primary-fixed-variant": "#00458d",
+              "inverse-primary": "#aac7ff",
+              "outline-variant": "#c1c6d5",
+              "surface-dim": "#d8dae3",
+              "secondary-container": "#b7cfff",
+              "on-primary-fixed": "#001b3e",
+              "error": "#ba1a1a",
+              "surface-container": "#ecedf7",
+              "inverse-on-surface": "#eff0fa",
+              "surface-tint": "#005db8",
+              "primary-container": "#0873df",
+              "surface-container-low": "#f2f3fd",
+              "tertiary-container": "#bd5700",
+              "surface-bright": "#f9f9ff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#405882",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed-variant": "#2e4770",
+              "on-secondary-fixed": "#001b3e",
+              "background": "#f9f9ff",
+              "on-tertiary-container": "#fffbff",
+              "inverse-surface": "#2d3038",
+              "on-primary-container": "#fefcff",
+              "tertiary-fixed-dim": "#ffb68c",
+              "outline": "#717785",
+              "on-surface": "#181c22",
+              "secondary": "#465f89",
+              "primary-fixed": "#d6e3ff",
+              "secondary-fixed-dim": "#afc7f7",
+              "primary-fixed-dim": "#aac7ff",
+              "tertiary": "#964400",
+              "on-tertiary-fixed-variant": "#763400",
+              "on-surface-variant": "#414753",
+              "on-background": "#181c22",
+              "surface-variant": "#e0e2ec"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center">
+<!-- TopAppBar - Suppressed for transactional/focused flow, but SACH wordmark used as branding anchor -->
+<header class="sticky top-0 z-50 flex items-center justify-center px-4 h-20 w-full bg-white/80 backdrop-blur-md">
+<h1 class="text-xl font-bold tracking-tight text-primary-container">SACH</h1>
+</header>
+<main class="flex-1 w-full max-w-md px-6 pt-8 pb-32 flex flex-col">
+<!-- Hero Content Section -->
+<div class="mb-10 text-center md:text-left">
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-3">Choose your language</h2>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                The app will use this language for explanations and any legal documents we generate for you.
+            </p>
+</div>
+<!-- Language Selection Cards -->
+<div class="space-y-4">
+<!-- Active State: English -->
+<button class="w-full flex items-center justify-between p-5 bg-white border-2 border-primary-container rounded-xl shadow-sm transition-all duration-200">
+<div class="flex flex-col items-start">
+<span class="text-lg font-bold text-on-surface">English</span>
+<span class="text-sm text-on-surface-variant">Default language</span>
+</div>
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-white">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</button>
+<!-- Hindi -->
+<button class="w-full flex items-center justify-between p-5 bg-white border border-outline-variant rounded-xl hover:border-primary-container/50 transition-all duration-200">
+<div class="flex flex-col items-start text-left">
+<span class="text-lg font-bold text-on-surface">हिंदी (Hindi)</span>
+<span class="text-sm text-on-surface-variant">भारतीय राजभाषा</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">language</span>
+</button>
+<!-- Tamil -->
+<button class="w-full flex items-center justify-between p-5 bg-white border border-outline-variant rounded-xl hover:border-primary-container/50 transition-all duration-200">
+<div class="flex flex-col items-start text-left">
+<span class="text-lg font-bold text-on-surface">தமிழ் (Tamil)</span>
+<span class="text-sm text-on-surface-variant">தமிழ்நாடு மாநில மொழி</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">language</span>
+</button>
+<!-- Telugu -->
+<button class="w-full flex items-center justify-between p-5 bg-white border border-outline-variant rounded-xl hover:border-primary-container/50 transition-all duration-200">
+<div class="flex flex-col items-start text-left">
+<span class="text-lg font-bold text-on-surface">తెలుగు (Telugu)</span>
+<span class="text-sm text-on-surface-variant">ఆంధ్రప్రదేశ్ మరియు తెలంగాణ భాష</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">language</span>
+</button>
+</div>
+<!-- Decorative Illustration Element -->
+<div class="mt-12 opacity-80 mix-blend-multiply flex justify-center">
+<div class="w-32 h-32 rounded-full bg-gradient-to-tr from-primary-container/10 to-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-5xl">translate</span>
+</div>
+</div>
+</main>
+<!-- Fixed Action Area (Floating Container for Button) -->
+<footer class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-outline-variant/30 px-6 py-8 flex flex-col items-center gap-3">
+<button class="w-full max-w-md bg-primary-container text-on-primary-container font-bold py-4 rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-transform duration-150 text-center">
+            Continue
+        </button>
+<p class="text-xs font-medium text-on-surface-variant/70">
+            You can change your language later in settings.
+        </p>
+</footer>
+<!-- Background Decoration for Premium iOS-feel -->
+<div class="fixed top-[-10%] right-[-10%] w-[50%] h-[40%] bg-primary-container/5 blur-[120px] rounded-full -z-10"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-[40%] h-[30%] bg-secondary-container/5 blur-[100px] rounded-full -z-10"></div>
+</body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SACH AI Legal Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#fcf8f8",
+                        "on-error": "#450900",
+                        "primary": "#f3ffca",
+                        "surface-variant": "#262626",
+                        "secondary": "#c47fff",
+                        "on-primary-container": "#4a5e00",
+                        "secondary-fixed-dim": "#ddb3ff",
+                        "surface": "#0e0e0e",
+                        "primary-container": "#cafd00",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-low": "#131313",
+                        "background": "#0e0e0e",
+                        "error-dim": "#d53d18",
+                        "tertiary-fixed-dim": "#00deec",
+                        "surface-container": "#1a1919",
+                        "on-primary": "#516700",
+                        "on-tertiary-fixed-variant": "#005e64",
+                        "on-background": "#ffffff",
+                        "primary-fixed-dim": "#beee00",
+                        "primary-fixed": "#cafd00",
+                        "on-surface-variant": "#adaaaa",
+                        "surface-container-high": "#201f1f",
+                        "on-tertiary-fixed": "#003f43",
+                        "on-primary-fixed-variant": "#526900",
+                        "outline-variant": "#494847",
+                        "secondary-container": "#8c00e5",
+                        "on-secondary": "#340059",
+                        "on-primary-fixed": "#3a4a00",
+                        "on-tertiary-container": "#005359",
+                        "surface-bright": "#2c2c2c",
+                        "surface-tint": "#f3ffca",
+                        "on-tertiary": "#005d63",
+                        "secondary-fixed": "#e7c5ff",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary-fixed-variant": "#7900c6",
+                        "on-secondary-container": "#fff5ff",
+                        "tertiary-dim": "#00deec",
+                        "inverse-on-surface": "#565554",
+                        "error": "#ff7351",
+                        "primary-dim": "#beee00",
+                        "on-surface": "#ffffff",
+                        "on-secondary-fixed": "#500086",
+                        "tertiary-container": "#00eefc",
+                        "tertiary-fixed": "#00eefc",
+                        "error-container": "#b92902",
+                        "secondary-dim": "#a533ff",
+                        "outline": "#777575",
+                        "surface-container-highest": "#262626",
+                        "tertiary": "#8ff5ff",
+                        "inverse-primary": "#516700",
+                        "on-error-container": "#ffd2c8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .technical-grid {
+            background-image: 
+                linear-gradient(to right, rgba(243, 255, 202, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(243, 255, 202, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card-lime {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(243, 255, 202, 0.15);
+            box-shadow: inset 0 1px 1px rgba(243, 255, 202, 0.1);
+        }
+        .glass-card-purple {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(196, 127, 255, 0.15);
+            box-shadow: inset 0 1px 1px rgba(196, 127, 255, 0.1);
+        }
+        .glow-lime {
+            box-shadow: 0 0 15px rgba(243, 255, 202, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary-container min-h-screen overflow-x-hidden">
+<!-- Technical Background -->
+<div class="fixed inset-0 technical-grid pointer-events-none z-0"></div>
+<div class="fixed inset-0 bg-gradient-to-b from-transparent via-surface/80 to-surface pointer-events-none z-0"></div>
+<!-- TopAppBar (From JSON Anchor) -->
+<header class="sticky top-0 z-50 bg-[#0e0e0e]/80 backdrop-blur-2xl flex items-center justify-between w-full px-4 h-16 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-zinc-800/40 transition-colors active:scale-95 duration-200 ease-out text-[#f3ffca]">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold tracking-tight text-xl text-[#f3ffca] drop-shadow-[0_0_8px_rgba(243,255,202,0.4)]">Legal Analysis</h1>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-full hover:bg-zinc-800/40 transition-colors active:scale-95 duration-200 ease-out text-zinc-500">
+<span class="material-symbols-outlined">info</span>
+</button>
+<button class="p-2 rounded-full hover:bg-zinc-800/40 transition-colors active:scale-95 duration-200 ease-out text-[#f3ffca]">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</header>
+<main class="relative z-10 px-4 py-6 max-w-2xl mx-auto space-y-8">
+<!-- Status Pill -->
+<div class="flex justify-center">
+<div class="bg-primary/10 border border-primary/20 px-4 py-1.5 rounded-full flex items-center gap-2 glow-lime">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary text-[10px] font-headline font-extrabold tracking-[0.2em] uppercase">SACH Review Complete</span>
+</div>
+</div>
+<!-- Analysis Summary Card -->
+<section class="glass-card-lime rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">gavel</span>
+</div>
+<header class="mb-4">
+<h2 class="font-headline font-extrabold text-lg text-primary tracking-tight">What SACH detected</h2>
+</header>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                Your account appears to be penalised for ‘Late Delivery’ without a clear explanation from the platform.
+            </p>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-sm">trending_down</span>
+<span class="text-xs font-label text-on-surface-variant flex-1 uppercase tracking-wider">Order drop</span>
+<span class="text-sm font-headline font-bold text-on-surface">22% vs last week</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary text-sm">security</span>
+<span class="text-xs font-label text-on-surface-variant flex-1 uppercase tracking-wider">Hidden restriction pattern</span>
+<span class="text-sm font-headline font-bold text-on-surface">Likely</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary text-sm">hub</span>
+<span class="text-xs font-label text-on-surface-variant flex-1 uppercase tracking-wider">Platform</span>
+<span class="text-sm font-headline font-bold text-on-surface">Swiggy</span>
+</div>
+</div>
+</section>
+<!-- Rights Card (Purple Focus) -->
+<section class="glass-card-purple rounded-xl p-6">
+<header class="mb-4 flex items-center justify-between">
+<h2 class="font-headline font-extrabold text-lg text-secondary tracking-tight">Your rights under Indian law</h2>
+<span class="material-symbols-outlined text-secondary/40">policy</span>
+</header>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed italic border-l-2 border-secondary/30 pl-4">
+                Under the Digital Personal Data Protection Act (DPDPA) 2023, you can question automated decisions that affect your livelihood.
+            </p>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-0.5">verified_user</span>
+<p class="text-sm text-on-surface leading-snug">Right to know why this decision was made</p>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-0.5">support_agent</span>
+<p class="text-sm text-on-surface leading-snug">Right to request a human review</p>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-0.5">data_check</span>
+<p class="text-sm text-on-surface leading-snug">Right to access and correct your data</p>
+</li>
+</ul>
+</section>
+<!-- Evidence & Action Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Evidence Card -->
+<section class="glass-card-lime rounded-xl p-5 flex flex-col justify-between">
+<div>
+<h3 class="text-[10px] font-label text-primary uppercase tracking-[0.2em] mb-4">Supporting Evidence</h3>
+<div class="relative rounded-lg overflow-hidden h-32 mb-4 group">
+<img alt="Platform warning" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Close-up of a mobile phone screen displaying a technical warning notification with abstract red glow in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4IcCaCyqsOBBNTqt2-7ohKTex3waLoF_nLWfVs5rYXst75yEhZOzqVN71muD1g89xvko_9SDuqiesaCg4yzMOVhNMNwcteU8ofdRRGXjWOGMDlHJrXtgEK4O4sd6ai9xix33x3EvBjYNUpYi3hHBOUMypoIO4jmvSAKmVnU_KC5UjUFFOz5Gh0jpeLGfUqhnm55CKhAW6X9tnoQIb_7hTiWmK23KkIZ5tvPwC6HH76JM4lj5S0f8Tjn9nB3Cn22mnQY0O0BtfS84Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-highest to-transparent"></div>
+<div class="absolute bottom-3 left-3">
+<span class="text-[10px] font-label px-2 py-1 bg-surface/80 backdrop-blur-md rounded border border-outline-variant/20 uppercase">Screenshot_042.jpg</span>
+</div>
+</div>
+<p class="text-xs text-on-surface font-semibold mb-1">Evidence: Platform warning screenshot</p>
+<p class="text-[10px] text-on-surface-variant font-label uppercase">Added just now</p>
+</div>
+<button class="mt-4 text-primary text-xs font-headline font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                    View full report <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</section>
+<!-- Recommended Action Card -->
+<section class="bg-surface-container-highest rounded-xl p-5 border border-outline-variant/10 flex flex-col">
+<h3 class="text-[10px] font-label text-tertiary uppercase tracking-[0.2em] mb-4">System Recommendation</h3>
+<div class="flex-1">
+<p class="text-sm text-on-surface leading-relaxed mb-6">
+                        SACH recommends sending a formal transparency and appeal request to your platform, citing your rights under <span class="text-tertiary">DPDPA 2023</span>.
+                    </p>
+</div>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative w-5 h-5 flex items-center justify-center border border-primary rounded bg-primary/10">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-xs text-on-surface-variant group-hover:text-on-surface transition-colors">Include legal references in my letter</span>
+<input checked="" class="hidden" type="checkbox"/>
+</label>
+</section>
+</div>
+<!-- Spacer for FAB-like bottom actions -->
+<div class="h-32"></div>
+</main>
+<!-- Bottom Actions Container -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 p-6 bg-gradient-to-t from-surface via-surface/95 to-transparent">
+<div class="max-w-md mx-auto space-y-4">
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container rounded-lg flex items-center justify-center gap-3 text-on-primary font-headline font-extrabold tracking-tight hover:opacity-90 active:scale-[0.98] transition-all glow-lime">
+<span class="material-symbols-outlined">description</span>
+                Generate Appeal Letter
+            </button>
+<button class="w-full py-2 text-on-surface-variant hover:text-primary transition-colors font-label text-xs uppercase tracking-[0.15em] text-center">
+                Review details again
+            </button>
+</div>
+</footer>
+</body></html>

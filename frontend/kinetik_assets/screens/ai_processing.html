@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LEGAL_ENGINE_v2.0 | AI Processing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#516700",
+                    "surface-dim": "#0e0e0e",
+                    "on-surface": "#ffffff",
+                    "surface-container-lowest": "#000000",
+                    "on-primary-container": "#4a5e00",
+                    "tertiary-fixed": "#00eefc",
+                    "on-background": "#ffffff",
+                    "inverse-primary": "#516700",
+                    "outline": "#777575",
+                    "primary-fixed-dim": "#beee00",
+                    "secondary-container": "#8c00e5",
+                    "tertiary-container": "#00eefc",
+                    "inverse-on-surface": "#565554",
+                    "on-primary-fixed": "#3a4a00",
+                    "secondary-fixed": "#e7c5ff",
+                    "primary-fixed": "#cafd00",
+                    "error-dim": "#d53d18",
+                    "background": "#0e0e0e",
+                    "secondary-dim": "#a533ff",
+                    "surface-container-low": "#131313",
+                    "on-secondary-container": "#fff5ff",
+                    "error": "#ff7351",
+                    "on-error": "#450900",
+                    "secondary-fixed-dim": "#ddb3ff",
+                    "inverse-surface": "#fcf8f8",
+                    "primary": "#f3ffca",
+                    "tertiary-fixed-dim": "#00deec",
+                    "surface-tint": "#f3ffca",
+                    "primary-container": "#cafd00",
+                    "tertiary": "#8ff5ff",
+                    "error-container": "#b92902",
+                    "on-secondary-fixed-variant": "#7900c6",
+                    "primary-dim": "#beee00",
+                    "on-tertiary-container": "#005359",
+                    "on-secondary-fixed": "#500086",
+                    "surface-container": "#1a1919",
+                    "outline-variant": "#494847",
+                    "on-tertiary": "#005d63",
+                    "on-secondary": "#340059",
+                    "on-tertiary-fixed-variant": "#005e64",
+                    "on-tertiary-fixed": "#003f43",
+                    "surface": "#0e0e0e",
+                    "surface-container-highest": "#262626",
+                    "surface-bright": "#2c2c2c",
+                    "tertiary-dim": "#00deec",
+                    "on-error-container": "#ffd2c8",
+                    "on-surface-variant": "#adaaaa",
+                    "surface-variant": "#262626",
+                    "secondary": "#c47fff",
+                    "on-primary-fixed-variant": "#526900",
+                    "surface-container-high": "#201f1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-accent {
+            box-shadow: 0 0 30px rgba(243, 255, 202, 0.15);
+        }
+        .technical-grid {
+            background-image: 
+                linear-gradient(rgba(73, 72, 71, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(73, 72, 71, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col overflow-hidden technical-grid">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/80 backdrop-blur-2xl border-b border-[#494847]/15 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center px-6 py-3 w-full">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant active:scale-[0.97] transition-transform">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="font-headline uppercase tracking-widest text-[10px] font-bold text-primary">Terminal Interface</span>
+<h1 class="text-primary font-black tracking-tighter text-sm">LEGAL_ENGINE_v2.0</h1>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full border border-primary/20 overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="high-tech profile avatar of a legal professional in a sleek futuristic suit with neon lighting accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUOEm__86BtxJXkTuIYt5x8KnuKl2oTHSYn-ViASArAqU4OGud-7ZPEPzRNXTqRb_6MQfgA4W1hoUQfM_w1XG2umhs3AVMUP450kn9q-_l-p4dzUDbBiCXyuVjzh0mmXqcvMEJt4EWQ0TBs3RkE_2Ors57pgABMREy1iwahQSm9TopXXYYa-Wr63zAs4iHuzHwYW8Q1BWAeSm-2t_EqhTaGrGGmcv0D9SlR8pv1H15aMSXEZTj4cZh2DM4uh5sNrAmrofh9yDsHcLE"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-6 pt-20 pb-10">
+<!-- Centered Visual: AI Compute Engine -->
+<div class="relative w-72 h-72 flex items-center justify-center mb-8">
+<!-- Background Glows -->
+<div class="absolute inset-0 bg-primary/5 blur-[80px] rounded-full animate-pulse"></div>
+<!-- Circuit Illustration Simulation -->
+<div class="relative w-full h-full border border-outline-variant/10 rounded-full p-8 flex items-center justify-center">
+<div class="absolute inset-0 border-[0.5px] border-primary/20 rounded-full scale-90"></div>
+<div class="absolute inset-0 border-[0.5px] border-tertiary/10 rounded-full scale-75 rotate-45"></div>
+<!-- Central Core -->
+<div class="z-10 w-32 h-32 bg-surface-container-high rounded-lg border border-primary/30 flex items-center justify-center glow-accent relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"></div>
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<!-- Scanning Line Effect -->
+<div class="absolute top-0 left-0 w-full h-[2px] bg-primary/40 shadow-[0_0_15px_#f3ffca] animate-[scan_3s_ease-in-out_infinite]"></div>
+</div>
+<!-- Floating Data Nodes -->
+<div class="absolute top-10 right-10 w-4 h-4 bg-tertiary rounded-full animate-ping opacity-20"></div>
+<div class="absolute bottom-12 left-8 w-3 h-3 bg-primary rounded-full animate-bounce opacity-40"></div>
+<div class="absolute top-24 left-4 w-2 h-2 bg-secondary rounded-full opacity-60"></div>
+</div>
+</div>
+<!-- Compute Branding -->
+<div class="text-center mb-12 space-y-2">
+<p class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant uppercase">Hardware Acceleration Active</p>
+<p class="font-body text-xs text-on-surface/80">
+                Optimized on <span class="text-primary font-bold">AMD Instinct™ MI300X</span> accelerators with <span class="text-tertiary font-bold">ROCm™</span>.
+            </p>
+</div>
+<!-- Progress Indicator -->
+<div class="w-full max-w-sm mb-12">
+<div class="flex justify-between items-end mb-4">
+<div class="flex flex-col">
+<span class="font-label text-[10px] text-primary font-bold tracking-tighter uppercase">Step 03</span>
+<span class="font-headline text-lg font-bold">Mapping Law</span>
+</div>
+<span class="font-headline text-2xl font-black text-primary/20">74%</span>
+</div>
+<div class="grid grid-cols-4 gap-2 h-1.5">
+<div class="bg-primary rounded-full shadow-[0_0_8px_rgba(243,255,202,0.4)]"></div>
+<div class="bg-primary rounded-full shadow-[0_0_8px_rgba(243,255,202,0.4)]"></div>
+<div class="bg-surface-container-highest rounded-full overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 w-3/4 bg-primary"></div>
+</div>
+<div class="bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="grid grid-cols-4 gap-2 mt-3">
+<span class="text-[8px] font-label uppercase text-on-surface-variant text-center leading-tight">Reading Evidence</span>
+<span class="text-[8px] font-label uppercase text-on-surface-variant text-center leading-tight">Scanning History</span>
+<span class="text-[8px] font-label uppercase text-primary font-bold text-center leading-tight">Mapping Law</span>
+<span class="text-[8px] font-label uppercase text-on-surface-variant/40 text-center leading-tight">Drafting Letter</span>
+</div>
+</div>
+<!-- Status Message Box -->
+<div class="w-full max-w-sm bg-surface-container-low border-t border-outline-variant/15 p-5 rounded-xl backdrop-blur-md relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary/50"></div>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary text-xl">gavel</span>
+<div class="flex-1">
+<p class="font-body text-sm text-on-surface leading-relaxed">
+                        Referencing <span class="text-tertiary">DPDPA 2023</span> and platform policy for procedural inconsistencies...
+                    </p>
+</div>
+</div>
+<!-- Subliminal Loading Pattern -->
+<div class="absolute bottom-0 right-0 p-1 opacity-10">
+<span class="font-label text-[8px] text-on-surface-variant">CODE_SCAN_ACTIVE</span>
+</div>
+</div>
+</main>
+<!-- Bottom Note -->
+<footer class="mt-auto px-10 pb-12 text-center">
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+            This may take a few seconds. Results are automatically saved to your <span class="text-on-surface font-medium underline decoration-primary/30 underline-offset-4">Document Vault</span>.
+        </p>
+</footer>
+<style>
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+</body></html>

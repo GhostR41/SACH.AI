@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Signal Analysis - SACH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed": "#001b3e",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-container": "#405882",
+                        "inverse-primary": "#aac7ff",
+                        "secondary-fixed-dim": "#afc7f7",
+                        "surface-dim": "#d8dae3",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#00458d",
+                        "on-background": "#181c22",
+                        "surface-container-highest": "#e0e2ec",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#181c22",
+                        "tertiary-container": "#bd5700",
+                        "surface-variant": "#e0e2ec",
+                        "primary-container": "#0873df",
+                        "primary": "#005ab4",
+                        "tertiary-fixed-dim": "#ffb68c",
+                        "secondary-container": "#b7cfff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3038",
+                        "surface-container-low": "#f2f3fd",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#321200",
+                        "tertiary": "#964400",
+                        "surface-tint": "#005db8",
+                        "outline": "#717785",
+                        "tertiary-fixed": "#ffdbc9",
+                        "surface-container": "#ecedf7",
+                        "on-tertiary-fixed-variant": "#763400",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c1c6d5",
+                        "primary-fixed-dim": "#aac7ff",
+                        "on-primary-fixed": "#001b3e",
+                        "secondary": "#465f89",
+                        "on-surface-variant": "#414753",
+                        "inverse-on-surface": "#eff0fa",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8f1",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#2e4770",
+                        "on-primary-container": "#fefcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none docked full-width top-0 z-50 sticky">
+<div class="flex items-center w-full px-4 h-16">
+<button class="material-symbols-outlined text-blue-600 dark:text-blue-400 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 transition-transform duration-150" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-inter font-medium text-lg ml-2 text-on-surface">Signal Analysis</h1>
+</div>
+</header>
+<!-- Main Content (Scrollable) -->
+<main class="flex-grow overflow-y-auto px-4 pt-6 pb-32 space-y-4">
+<!-- Summary Card -->
+<section class="bg-white p-5 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<h2 class="font-headline font-bold text-xl text-on-surface">Late Delivery Penalty</h2>
+<span class="bg-error-container text-on-error-container text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">High Severity</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                SACH detected an unexplained penalty applied to your Zomato account on Oct 24.
+            </p>
+</section>
+<!-- Impact Card: Bento Style -->
+<section class="grid grid-cols-1 gap-4">
+<div class="bg-primary-container bg-opacity-10 border border-primary p-5 rounded-xl">
+<div class="flex items-end justify-between">
+<div>
+<p class="text-primary font-label text-sm font-semibold uppercase mb-1">Order Drop vs Baseline</p>
+<span class="text-4xl font-extrabold text-primary">-22%</span>
+</div>
+<div class="flex items-end space-x-2 h-16">
+<div class="w-8 bg-primary-fixed-dim rounded-t-sm" style="height: 100%;"></div>
+<div class="w-8 bg-error rounded-t-sm" style="height: 78%;"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] font-bold text-outline uppercase">
+<span>Wednesday</span>
+<span>Thursday</span>
+</div>
+</div>
+</section>
+<!-- Legal Context Card -->
+<section class="bg-white p-5 rounded-xl border border-outline-variant shadow-sm space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="gavel">gavel</span>
+<h3 class="font-headline font-bold text-lg text-on-surface">Legal Basis &amp; Rights</h3>
+</div>
+<p class="text-on-surface-variant font-body text-sm leading-6">
+                Under Section 4(2) of DPDPA 2023, you have the right to a human-readable explanation for automated decisions that impact your work.
+            </p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full text-xs font-semibold">Right to Explanation</span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full text-xs font-semibold">Procedural Fairness</span>
+</div>
+</section>
+<!-- Evidence Preview Card -->
+<section class="bg-white p-5 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-headline font-bold text-md text-on-surface mb-4">Evidence: Warning Notice</h3>
+<div class="relative rounded-lg overflow-hidden border border-outline-variant aspect-video bg-surface-container-low group">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" data-alt="Modern smartphone screen showing a professional digital interface with notification banners and data visualizations in blue tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6kX5IJGpSPsfQcLkPE1-3-etGzTRUQJ3uH0J0dEKbPvRu8dZsYh80cej5k-qUmK63iBBrSMOoSULDzG5USwclp2J5tS9jaTfNnhb44pz0qaV1eAxcBGWlvEW-QVormdOq6vm-OU7eKDRWF1gqbzCJhL7S1oe_upg14eGw07vtiTMbzahz55jauwfrIksNuosMcni2bqg245iDbtaueqXWgROGnNLpQmZGThx6yFhqAXl9b5eq8-976F4bNO9fg3vNH2DY5aq6z4rR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+<p class="text-white text-xs font-medium">Uploaded Oct 25</p>
+</div>
+<div class="absolute top-2 right-2 bg-white/90 backdrop-blur p-1.5 rounded-full shadow">
+<span class="material-symbols-outlined text-on-surface text-sm" data-icon="zoom_in">zoom_in</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Actions (Fixed) -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 p-4 pb-8 flex flex-col items-center gap-4 z-50">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform duration-150">
+            Generate Appeal Letter
+        </button>
+<button class="text-primary font-semibold text-sm hover:underline active:opacity-70 transition-opacity">
+            View Full Legal Basis
+        </button>
+</footer>
+</body></html>

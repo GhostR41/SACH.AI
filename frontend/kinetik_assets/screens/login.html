@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SACH - Sign In</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f7f9fb",
+              "outline": "#717c82",
+              "secondary-container": "#d3e4fe",
+              "surface-container-low": "#f0f4f7",
+              "on-surface": "#2a3439",
+              "tertiary-fixed-dim": "#c5c0e0",
+              "tertiary-container": "#d3ceef",
+              "on-primary": "#f6f7ff",
+              "tertiary": "#5f5c78",
+              "primary": "#455f88",
+              "on-secondary-fixed": "#314055",
+              "background": "#f7f9fb",
+              "tertiary-fixed": "#d3ceef",
+              "inverse-on-surface": "#9a9d9f",
+              "secondary-dim": "#44546a",
+              "error-container": "#fe8983",
+              "surface-container-high": "#e1e9ee",
+              "on-secondary-container": "#435368",
+              "surface-container-lowest": "#ffffff",
+              "surface-variant": "#d9e4ea",
+              "on-error": "#fff7f6",
+              "on-tertiary-container": "#47445f",
+              "outline-variant": "#a9b4b9",
+              "on-primary-container": "#38527b",
+              "on-primary-fixed": "#254067",
+              "primary-fixed-dim": "#bfd5ff",
+              "error": "#9f403d",
+              "primary-dim": "#39537c",
+              "on-error-container": "#752121",
+              "on-tertiary-fixed-variant": "#504e69",
+              "secondary-fixed": "#d3e4fe",
+              "inverse-surface": "#0b0f10",
+              "secondary": "#506076",
+              "inverse-primary": "#b3cdfd",
+              "on-secondary": "#f7f9ff",
+              "surface-tint": "#455f88",
+              "surface-container": "#e8eff3",
+              "on-surface-variant": "#566166",
+              "primary-container": "#d6e3ff",
+              "secondary-fixed-dim": "#c5d6f0",
+              "on-background": "#2a3439",
+              "on-primary-fixed-variant": "#425c85",
+              "surface-container-highest": "#d9e4ea",
+              "primary-fixed": "#d6e3ff",
+              "error-dim": "#4e0309",
+              "tertiary-dim": "#53506b",
+              "on-tertiary-fixed": "#34314b",
+              "on-secondary-fixed-variant": "#4d5d73",
+              "surface": "#f7f9fb",
+              "surface-dim": "#cfdce3",
+              "on-tertiary": "#fcf7ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<main class="min-h-screen flex flex-col items-center justify-between px-8 py-16 md:py-24 max-w-md mx-auto">
+<!-- Logo and Branding Section -->
+<div class="w-full flex flex-col items-center text-center space-y-12">
+<!-- Branding 'S' Logo -->
+<div class="relative group">
+<div class="w-20 h-20 bg-primary-container rounded-[2rem] flex items-center justify-center rotate-3 transform transition-transform group-hover:rotate-0 duration-300">
+<span class="font-headline font-extrabold text-4xl text-primary tracking-tighter -rotate-3 group-hover:rotate-0 transition-transform">S</span>
+</div>
+<!-- Subtle Glow -->
+<div class="absolute inset-0 bg-primary/10 blur-2xl rounded-full -z-10 scale-150 opacity-50"></div>
+</div>
+<!-- Welcome Text -->
+<div class="space-y-3">
+<h1 class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">
+                    Welcome to SACH
+                </h1>
+<p class="text-on-surface-variant font-medium leading-relaxed max-w-[260px] mx-auto">
+                    Empowering India's gig workers with legal support.
+                </p>
+</div>
+</div>
+<!-- Input Section -->
+<div class="w-full space-y-8 mt-12">
+<div class="space-y-4">
+<div class="group">
+<label class="block text-[13px] font-bold text-outline ml-4 mb-2 tracking-wide uppercase font-label">Account Details</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest rounded-xl px-5 py-4 text-on-surface placeholder:text-outline/60 transition-all duration-200" placeholder="Phone or Email" type="text"/>
+</div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest rounded-xl px-5 py-4 text-on-surface placeholder:text-outline/60 transition-all duration-200" placeholder="Password" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="space-y-4">
+<button class="w-full bg-gradient-to-br from-primary to-primary-dim text-on-primary py-4 rounded-full font-headline font-bold text-lg shadow-[0_8px_24px_-4px_rgba(69,95,136,0.25)] active:scale-95 transition-all duration-200">
+                    Continue
+                </button>
+<div class="flex items-center justify-between px-2">
+<a class="text-sm font-semibold text-primary hover:opacity-80 transition-opacity" href="#">Create an account</a>
+<a class="text-sm font-semibold text-outline hover:text-on-surface transition-colors" href="#">Forgot password?</a>
+</div>
+</div>
+</div>
+<!-- Social Login Section -->
+<div class="w-full mt-auto pt-16 space-y-6">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-full h-[1px] bg-surface-container-high"></div>
+<span class="relative bg-surface px-4 text-xs font-bold text-outline uppercase tracking-[0.2em] font-label">or connect via</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-surface-container-lowest border border-outline-variant/10 py-3.5 rounded-xl hover:bg-surface-container-low transition-colors shadow-sm">
+<img alt="Google" class="w-5 h-5" data-alt="Official Google G logo in flat vector style with multi-colored segments on a clean transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxCWbqInYHB5069U7Opze8HqDlwkgWtDrETl59St0jxIc8DssJj3xcDda_pSaGe9Se83rH3I1Fn76ZKoXBUFs6u2KJp2gSB_o_-hKI_9ojdOo6DK1AeNiGeTb1noui_-gsYcFKWizFmwAX2P1JnWe8l2sm1be1r45HosUz_eGBE_rQporntqo3dNzHSikLXboy6R2rPR5wvHcMmH2eyrEaBDIzfZjv0Xg-cyIWHgKOabt4YxN2ACKKLeDCzY754neRIzb9TTs49VpN"/>
+<span class="text-sm font-bold text-on-surface font-label">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-surface-container-lowest border border-outline-variant/10 py-3.5 rounded-xl hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-xl text-on-surface" data-icon="apple" style="font-variation-settings: 'FILL' 1;">ios</span>
+<span class="text-sm font-bold text-on-surface font-label">Apple</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Privacy Prompt -->
+<footer class="w-full py-8 text-center">
+<p class="text-[11px] font-medium text-outline-variant px-12 leading-relaxed">
+            By continuing, you agree to SACH's 
+            <a class="text-on-surface-variant font-bold hover:underline" href="#">Terms of Service</a> 
+            and 
+            <a class="text-on-surface-variant font-bold hover:underline" href="#">Privacy Policy</a>.
+        </p>
+</footer>
+<!-- Suppressing Navigation Shell as per "Task-Focused" rule in System Prompt -->
+</body></html>

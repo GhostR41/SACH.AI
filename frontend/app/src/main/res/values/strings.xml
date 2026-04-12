@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">SACH</string>
+    <string name="app_tagline">Empowering India\'s gig workers with legal support.</string>
+    <string name="continue_btn">Continue</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="sign_in">Sign In</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="create_account">Create an account</string>
+    <string name="already_have_account">Already have an account? Sign in</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="back_to_login">Back to Login</string>
+    <string name="save_continue">Save &amp; Continue</string>
+    <string name="phone_or_email">Phone or Email</string>
+    <string name="password">Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="or_connect_via">or connect via</string>
+    <string name="terms_notice">By continuing, you agree to SACH\'s Terms of Service and Privacy Policy.</string>
+    <string name="welcome_to_sach">Welcome to SACH</string>
+    <string name="select_language">Select Your Language</string>
+    <string name="language_change_later">You can change this later in Settings.</string>
+    <string name="profile_setup">Complete Your Profile</string>
+    <string name="primary_gig_platform">Primary Gig Platform</string>
+    <string name="city">City</string>
+    <string name="whatsapp_updates">WhatsApp Updates</string>
+    <string name="receive_alerts">Receive case alerts and updates via WhatsApp</string>
+</resources>

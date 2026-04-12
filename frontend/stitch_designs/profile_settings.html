@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile &amp; Settings | SACH Legal-Assist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed-variant": "#763400",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f2f3fd",
+              "secondary-fixed-dim": "#afc7f7",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#00458d",
+              "secondary-container": "#b7cfff",
+              "on-tertiary-container": "#fffbff",
+              "on-surface": "#181c22",
+              "on-primary-fixed": "#001b3e",
+              "on-background": "#181c22",
+              "surface-container-highest": "#e0e2ec",
+              "primary-fixed-dim": "#aac7ff",
+              "on-error-container": "#93000a",
+              "outline": "#717785",
+              "secondary": "#465f89",
+              "primary-fixed": "#d6e3ff",
+              "inverse-primary": "#aac7ff",
+              "tertiary-container": "#bd5700",
+              "secondary-fixed": "#d6e3ff",
+              "tertiary-fixed": "#ffdbc9",
+              "outline-variant": "#c1c6d5",
+              "surface-dim": "#d8dae3",
+              "tertiary-fixed-dim": "#ffb68c",
+              "on-primary": "#ffffff",
+              "on-surface-variant": "#414753",
+              "on-secondary-fixed": "#001b3e",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#2e4770",
+              "background": "#f9f9ff",
+              "surface-variant": "#e0e2ec",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e6e8f1",
+              "on-tertiary-fixed": "#321200",
+              "tertiary": "#964400",
+              "on-secondary-container": "#405882",
+              "inverse-surface": "#2d3038",
+              "primary": "#005ab4",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#fefcff",
+              "surface-bright": "#f9f9ff",
+              "primary-container": "#0873df",
+              "inverse-on-surface": "#eff0fa",
+              "surface": "#f9f9ff",
+              "surface-tint": "#005db8",
+              "surface-container": "#ecedf7"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tech-card {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(249,249,255,1) 100%);
+            border-left: 4px solid #005ab4;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 glass-header bg-white/80 border-b border-slate-200 h-16 flex items-center justify-between px-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="gavel">gavel</span>
+<h1 class="text-xl font-bold tracking-tight text-primary antialiased">SACH Legal-Assist</h1>
+</div>
+<button class="p-2 hover:bg-slate-50 transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-slate-500" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="max-w-md mx-auto px-4 pt-6 space-y-6">
+<!-- Title -->
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-extrabold text-on-surface tracking-tight">Profile &amp; Settings</h2>
+<span class="text-[10px] uppercase font-bold tracking-widest text-primary bg-primary/10 px-2 py-1 rounded">Tech Mode</span>
+</div>
+<!-- Profile Card -->
+<section class="tech-card p-5 rounded-xl shadow-sm border border-outline-variant flex items-center gap-4">
+<div class="relative">
+<img alt="Rahul Sharma" class="w-20 h-20 rounded-full object-cover border-2 border-primary-container p-0.5" data-alt="Close-up portrait of a young Indian man with a friendly smile, clean-shaven, wearing a blue casual shirt, neutral urban background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX-ZeUxkFVLGIr3ID_eCVGxRJ5lSzGYpTOKL1U5F5hje36d5rcZhVPRhtn__LP3HrtGHvnAqv21b24lXtgyqIGCfjnT-OiS2vl3VKQGQqrVM9-KG6s9V3ROmSjxdEEDwpIw0SaoYMNTR_f3EjTeuj26swYpCJvlXO1pJgw6KBV6m28CkVklljpzO-YjUEdERaWyyl6QeObVXdcAVOwDan63LuwTPTSpD0oUABJLXQy432g-xGKxLZVlHvfHHjhwslF1LX9XOo77O70"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white p-1 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[14px] block" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<h3 class="text-lg font-bold text-on-surface leading-tight">Rahul Sharma</h3>
+<p class="text-sm text-secondary font-medium">Zomato / Swiggy Partner</p>
+<button class="mt-2 text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+                    Edit Profile
+                    <span class="material-symbols-outlined text-xs" data-icon="edit">edit</span>
+</button>
+</div>
+</section>
+<!-- Appearance Section (Themed Toggles) -->
+<section class="space-y-3">
+<div class="flex items-center gap-2 text-on-surface-variant font-bold text-sm tracking-wide uppercase">
+<span class="material-symbols-outlined text-lg" data-icon="palette">palette</span>
+                Appearance
+            </div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border border-outline-variant bg-surface text-on-surface-variant hover:border-primary transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="light_mode">light_mode</span>
+<span class="text-xs font-bold">Minimal</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-primary bg-primary/5 text-primary transition-all relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary text-white px-1.5 py-0.5 rounded-bl-lg">
+<span class="material-symbols-outlined text-[10px]" data-icon="check" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="material-symbols-outlined mb-1" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="text-xs font-bold">Tech-Savvy</span>
+</button>
+</div>
+</section>
+<!-- Settings List -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden border border-outline-variant">
+<!-- Language -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/30 hover:bg-white transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Language</p>
+<p class="text-[11px] text-secondary">English (US)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Account -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/30 hover:bg-white transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Account</p>
+<p class="text-[11px] text-secondary">Verified Bank &amp; ID</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Notifications -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/30 hover:bg-white transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Notifications</p>
+<p class="text-[11px] text-secondary">Alerts &amp; Legal Updates</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Privacy -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/30 hover:bg-white transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-200 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Privacy</p>
+<p class="text-[11px] text-secondary">Manage your data</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Help -->
+<div class="flex items-center justify-between p-4 hover:bg-white transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-200 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Help &amp; Support</p>
+<p class="text-[11px] text-secondary">FAQs &amp; Legal Counsel</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Logout Section -->
+<button class="w-full py-4 flex items-center justify-center gap-2 text-error font-bold border border-error-container bg-error-container/20 rounded-xl hover:bg-error-container/40 transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+            Logout Account
+        </button>
+<!-- Version Info -->
+<div class="text-center pb-8">
+<p class="text-[10px] text-outline font-medium uppercase tracking-widest">SACH Legal-Assist v2.4.0 (Beta)</p>
+<p class="text-[9px] text-outline mt-1 italic">Securing gig rights through data</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-200 shadow-lg">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-blue-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-medium font-inter mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-blue-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="text-[11px] font-medium font-inter mt-1">Cases</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-blue-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-[11px] font-medium font-inter mt-1">Documents</span>
+</a>
+<!-- Support label mapping as Profile since context is Profile Screen -->
+<a class="flex flex-col items-center justify-center text-blue-600 bg-blue-50 rounded-xl px-3 py-1 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support" style="font-variation-settings: 'FILL' 1;">contact_support</span>
+<span class="text-[11px] font-medium font-inter mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

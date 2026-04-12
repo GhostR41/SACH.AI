@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SACH - Appeal Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e0e2ec",
+            "on-surface": "#181c22",
+            "inverse-on-surface": "#eff0fa",
+            "surface-dim": "#d8dae3",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e0e2ec",
+            "on-secondary-fixed-variant": "#2e4770",
+            "error": "#ba1a1a",
+            "on-background": "#181c22",
+            "tertiary-fixed-dim": "#ffb68c",
+            "tertiary-container": "#bd5700",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f3fd",
+            "inverse-surface": "#2d3038",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#aac7ff",
+            "secondary-fixed-dim": "#afc7f7",
+            "primary": "#005ab4",
+            "on-secondary-fixed": "#001b3e",
+            "tertiary": "#964400",
+            "outline-variant": "#c1c6d5",
+            "surface-container-high": "#e6e8f1",
+            "on-surface-variant": "#414753",
+            "background": "#f9f9ff",
+            "on-primary-container": "#fefcff",
+            "surface": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "primary-container": "#0873df",
+            "tertiary-fixed": "#ffdbc9",
+            "on-secondary-container": "#405882",
+            "on-primary-fixed-variant": "#00458d",
+            "secondary-fixed": "#d6e3ff",
+            "on-tertiary-container": "#fffbff",
+            "on-primary-fixed": "#001b3e",
+            "surface-container": "#ecedf7",
+            "secondary": "#465f89",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#763400",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#005db8",
+            "outline": "#717785",
+            "primary-fixed": "#d6e3ff",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#321200",
+            "secondary-container": "#b7cfff"
+          },
+          fontFamily: {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar Component (from Shared Components) -->
+<header class="bg-white flex justify-between items-center w-full px-4 h-16 sticky top-0 z-50 border-b border-slate-200 shadow-sm transition-colors duration-200">
+<div class="flex items-center gap-3">
+<button class="hover:bg-slate-50 transition-colors duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-blue-600" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-inter text-slate-900 text-lg font-extrabold tracking-tight">Appeal Generator</h1>
+</div>
+<div class="flex items-center">
+<button class="hover:bg-slate-50 transition-colors duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-blue-600" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col px-4 pt-6 pb-24 max-w-md mx-auto w-full">
+<!-- Stepper Indicator -->
+<div class="flex items-center gap-2 mb-6">
+<div class="flex-grow h-1.5 bg-primary-container rounded-full overflow-hidden">
+<div class="w-[14.28%] h-full bg-white opacity-40"></div>
+</div>
+<span class="text-xs font-bold text-primary font-label">Step 1 of 7</span>
+</div>
+<!-- Intro Text -->
+<div class="mb-8">
+<h2 class="text-2xl font-extrabold text-on-surface leading-tight mb-2">Identify Issue</h2>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">
+        Choose the issue category to generate your formal request. This helps our system apply the correct legal framework.
+      </p>
+</div>
+<!-- Issue Type Cards (Vertical Stack) -->
+<div class="space-y-3">
+<!-- Hidden Restriction -->
+<button class="w-full text-left bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container-high p-4 rounded-xl transition-all group flex items-start gap-4">
+<div class="bg-white p-3 rounded-lg shadow-sm group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="visibility_off">visibility_off</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-0.5">
+<span class="text-base font-bold text-on-surface">Hidden Restriction</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary px-2 py-0.5 bg-secondary-container rounded-full">Common for Swiggy/Zomato</span>
+</div>
+<p class="text-xs text-on-surface-variant">Shadowbanning or visibility suppression</p>
+</div>
+</button>
+<!-- Account Warning -->
+<button class="w-full text-left bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container-high p-4 rounded-xl transition-all group flex items-start gap-4">
+<div class="bg-white p-3 rounded-lg shadow-sm group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="warning">warning</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-0.5">
+<span class="text-base font-bold text-on-surface">Account Warning</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-error px-2 py-0.5 bg-error-container rounded-full">Requires immediate response</span>
+</div>
+<p class="text-xs text-on-surface-variant">Official TOS violation alerts</p>
+</div>
+</button>
+<!-- Penalty -->
+<button class="w-full text-left bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container-high p-4 rounded-xl transition-all group flex items-start gap-4">
+<div class="bg-white p-3 rounded-lg shadow-sm group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="gavel">gavel</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-0.5">
+<span class="text-base font-bold text-on-surface">Penalty</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-tertiary px-2 py-0.5 bg-tertiary-fixed rounded-full">High severity</span>
+</div>
+<p class="text-xs text-on-surface-variant">Active suspension or account limits</p>
+</div>
+</button>
+<!-- Payout Issue -->
+<button class="w-full text-left bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container-high p-4 rounded-xl transition-all group flex items-start gap-4">
+<div class="bg-white p-3 rounded-lg shadow-sm group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="payments">payments</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-0.5">
+<span class="text-base font-bold text-on-surface">Payout Issue</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary px-2 py-0.5 bg-secondary-container rounded-full">Check records first</span>
+</div>
+<p class="text-xs text-on-surface-variant">Earnings discrepancies or delays</p>
+</div>
+</button>
+<!-- Order/Trip Drop -->
+<button class="w-full text-left bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container-high p-4 rounded-xl transition-all group flex items-start gap-4">
+<div class="bg-white p-3 rounded-lg shadow-sm group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="swap_calls">swap_calls</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-0.5">
+<span class="text-base font-bold text-on-surface">Order/Trip Drop</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary px-2 py-0.5 bg-primary-fixed rounded-full">Pattern detected</span>
+</div>
+<p class="text-xs text-on-surface-variant">Anomalous drops in task frequency</p>
+</div>
+</button>
+</div>
+<!-- Tech-Savvy Metadata Footer -->
+<div class="mt-8 bg-surface-container p-4 rounded-xl border border-outline-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="text-[11px] font-medium text-on-surface-variant leading-tight">
+        SACH uses <span class="font-bold text-primary">Transparency Directive Art. 12</span> to structure these requests for Indian digital labor platforms.
+      </p>
+</div>
+</main>
+<!-- Sticky Next Action -->
+<div class="fixed bottom-20 left-0 w-full bg-transparent px-4 py-4 flex justify-center z-40">
+<button class="w-full max-w-md bg-primary text-white font-headline font-bold py-4 rounded-xl shadow-lg hover:bg-primary-container active:scale-95 transition-all flex items-center justify-center gap-2">
+      Next
+      <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div><nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#0a0a0c]/90 backdrop-blur-md border-t border-white/5 shadow-[0_-2px_15px_rgba(0,0,0,0.8)] rounded-t-2xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary/10 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[11px] font-medium font-inter">Home</span>
+</a>
+<!-- Cases -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="text-[11px] font-medium font-inter">Cases</span>
+</a>
+<!-- Documents -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[11px] font-medium font-inter">Documents</span>
+</a>
+<!-- Support -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-[11px] font-medium font-inter">Support</span>
+</a>
+</nav>
+<!-- BottomNavBar Component (from Shared Components - Only rendered if mobile) -->
+<!-- Note: Suppressed for Transactional/Focused workflow as per UX rules -->
+</body></html>

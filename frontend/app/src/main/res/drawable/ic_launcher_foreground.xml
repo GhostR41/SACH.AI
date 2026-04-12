@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Foreground "S" for SACH logo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44.5,30 C38,30 33,34 33,39 C33,44.5 37.5,47 44,49 C48,50 50,51.5 50,54 C50,56.5 47.5,58 44.5,58 C41,58 38.5,56 37,53.5 L32,57 C34.5,61 39,64 44.5,64 C51.5,64 57,60 57,54 C57,48.5 53,46 46,44 C42.5,43 40,41.5 40,39 C40,37 42,35.5 44.5,35.5 C47.5,35.5 49.5,37 51,39 L55.5,35 C53,31.5 49,30 44.5,30 Z"/>
+</vector>
