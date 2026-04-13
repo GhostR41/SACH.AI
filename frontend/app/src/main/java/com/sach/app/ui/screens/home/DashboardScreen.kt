@@ -350,12 +350,12 @@ private fun CollectiveSignalCard(signal: CollectiveSignal) {
     val colors = MaterialTheme.colorScheme
     val extended = SachTheme.extendedColors
 
-    val severityColor = when (signal.severity) {
+    val severityColor = when (signal.severityLevel) {
         SignalSeverity.HIGH -> StatusRed
         SignalSeverity.MEDIUM -> StatusAmber
         SignalSeverity.LOW -> StatusGreen
     }
-    val severityBg = when (signal.severity) {
+    val severityBg = when (signal.severityLevel) {
         SignalSeverity.HIGH -> StatusRedLight
         SignalSeverity.MEDIUM -> StatusAmberLight
         SignalSeverity.LOW -> StatusGreenLight
@@ -370,12 +370,12 @@ private fun CollectiveSignalCard(signal: CollectiveSignal) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        signal.platform.displayName,
+                        signal.platformDisplay,
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.primary,
                     )
                     Spacer(Modifier.width(8.dp))
-                    if (signal.isVerified) {
+                    if (signal.isVerified == true) {
                         SachBadge(
                             text = "Verified",
                             backgroundColor = StatusGreenLight,
@@ -385,14 +385,14 @@ private fun CollectiveSignalCard(signal: CollectiveSignal) {
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    signal.title,
+                    signal.title.ifEmpty { signal.patternType ?: "Signal" },
                     style = MaterialTheme.typography.titleSmall,
                     color = colors.onSurface,
                     fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    signal.description,
+                    signal.description ?: "",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                     maxLines = 2,
@@ -400,7 +400,7 @@ private fun CollectiveSignalCard(signal: CollectiveSignal) {
             }
             Spacer(Modifier.width(12.dp))
             SachBadge(
-                text = signal.severity.name,
+                text = signal.severityLevel.name,
                 backgroundColor = severityBg,
                 textColor = severityColor,
             )
@@ -416,7 +416,7 @@ private fun CollectiveSignalCard(signal: CollectiveSignal) {
                 color = severityColor,
             )
             Text(
-                signal.regionLabel,
+                signal.regionLabel.ifEmpty { signal.region ?: "" },
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.outline,
             )

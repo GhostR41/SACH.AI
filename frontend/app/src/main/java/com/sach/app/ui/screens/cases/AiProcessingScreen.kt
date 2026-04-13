@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.alpha
 import kotlinx.coroutines.delay
 
 @Composable
@@ -145,19 +146,21 @@ fun AiProcessingScreen(
                 // Central Chip
                 Surface(
                     modifier = Modifier
-                        .size(120.dp)
-                        .shadow(12.dp, RoundedCornerShape(24.dp)),
+                        .size(120.dp),
                     shape = RoundedCornerShape(24.dp),
                     color = Color.White,
+                    shadowElevation = 12.dp,
                     border = CardDefaults.outlinedCardBorder()
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(
-                                Brush.bottomRadialGradient(
-                                    0f to colors.primary.copy(alpha = 0.05f),
-                                    1f to Color.Transparent
+                                Brush.radialGradient(
+                                    listOf(
+                                        colors.primary.copy(alpha = 0.05f),
+                                        Color.Transparent
+                                    )
                                 )
                             ),
                         contentAlignment = Alignment.Center
@@ -311,11 +314,12 @@ fun StatusRow(text: String, isActive: Boolean, isCompleted: Boolean, primaryColo
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (isActive) {
-            val infiniteTransition = rememberInfiniteTransition()
+            val infiniteTransition = rememberInfiniteTransition(label = "status_dot")
             val dotScale by infiniteTransition.animateFloat(
                 initialValue = 0.5f,
                 targetValue = 1.2f,
-                animationSpec = infiniteRepeatable(tween(1000), RepeatMode.Reverse)
+                animationSpec = infiniteRepeatable(tween(1000), RepeatMode.Reverse),
+                label = "dot_scale"
             )
             Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.size(8.dp).scale(dotScale).background(primaryColor, CircleShape))

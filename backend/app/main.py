@@ -1,25 +1,51 @@
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-# TODO: Import routers once they are implemented
+from app.core.config import settings
+from app.core.errors import (
+    starlette_http_exception_handler,
+    request_validation_exception_handler,
+    unhandled_exception_handler,
+)
 
 app = FastAPI(
-    title="SACH - Systematic Algorithmic Clarity Hub API",
+    title=settings.PROJECT_NAME,
     description="Backend API for SACH Android Application",
     version="1.0.0",
 )
 
-# CORS middleware for potential web dashboard or swagger access
+# STRICT GUARDRAIL: Replace wildcard "*" with explicit CORS boundaries
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
+
+# Bug 13 fix: Register the custom error handlers so all errors return
+# the consistent {success: false, error: {...}} format the Android client expects.
+app.add_exception_handler(StarletteHTTPException, starlette_http_exception_handler)
+app.add_exception_handler(RequestValidationError, request_validation_exception_handler)
+app.add_exception_handler(Exception, unhandled_exception_handler)
+
 
 @app.get("/health")
 async def root():
-    return {"status": "ok", "message": "SACH Backend is running securely on Supabase & AMD MI300X"}
+    return {
+        "status": "ok",
+        "message": f"{settings.PROJECT_NAME} is running securely. Environment: {settings.ENVIRONMENT}",
+    }
 
-# app.include_router(api_router, prefix="/api/v1")
+
+# --- Domain Routers ---
+from app.api.v1.endpoints import evidence, appeals, demo, analytics, signals, auth  # noqa: E402
+
+app.include_router(auth.router, prefix=f"{settings.API_V1_STR}/auth", tags=["Auth"])
+app.include_router(evidence.router, prefix=f"{settings.API_V1_STR}/evidence", tags=["Evidence"])
+app.include_router(appeals.router, prefix=f"{settings.API_V1_STR}/appeals", tags=["Appeals"])
+app.include_router(demo.router, prefix=f"{settings.API_V1_STR}/demo", tags=["Demo"])
+app.include_router(analytics.router, prefix=f"{settings.API_V1_STR}", tags=["Analytics"])
+app.include_router(signals.router, prefix=f"{settings.API_V1_STR}/collective-signals", tags=["Signals"])

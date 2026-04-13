@@ -25,10 +25,12 @@ import com.sach.app.ui.components.SachBottomNavBar
 import com.sach.app.ui.screens.auth.*
 import com.sach.app.ui.screens.cases.*
 import com.sach.app.ui.screens.documents.DocumentVaultScreen
+import com.sach.app.ui.screens.documents.DocumentViewerScreen
 import com.sach.app.ui.screens.documents.EvidenceInputScreen
 import com.sach.app.ui.screens.home.AccountHealthScreen
 import com.sach.app.ui.screens.home.DashboardScreen
 import com.sach.app.ui.screens.home.EarningsHubScreen
+import com.sach.app.ui.screens.home.SignalDetailScreen
 import com.sach.app.ui.screens.settings.HelpSupportScreen
 import com.sach.app.ui.screens.settings.PrivacyDataScreen
 import com.sach.app.ui.screens.settings.ProfileSettingsScreen
@@ -58,6 +60,8 @@ object SachRoutes {
     const val ACCOUNT_HEALTH = "account_health"
     const val AI_ANALYSIS = "ai_analysis"
     const val EVIDENCE_INPUT = "evidence_input"
+    const val EDIT_PROFILE = "edit_profile"
+    const val LANGUAGE_SETTINGS = "language_settings"
     const val CASE_DETAIL = "case_detail/{caseId}"
     const val SIGNAL_DETAIL = "signal_detail/{signalId}"
     const val DOCUMENT_VIEWER = "document_viewer/{documentId}"
@@ -274,8 +278,6 @@ fun SachNavGraph() {
             CaseDetailScreen(
                 caseId = caseId,
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToAnalysis = { navController.navigate(SachRoutes.AI_ANALYSIS) },
-                onNavigateToAddEvidence = { navController.navigate(SachRoutes.EVIDENCE_INPUT) }
             )
         }
 
@@ -311,6 +313,34 @@ fun SachNavGraph() {
             DocumentViewerScreen(
                 documentId = documentId,
                 onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            SachRoutes.EDIT_PROFILE,
+            enterTransition = {
+                slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, tween(300))
+            },
+            exitTransition = {
+                slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, tween(300))
+            },
+        ) {
+            ProfileSetupScreen(
+                onProfileSaved = { navController.popBackStack() },
+            )
+        }
+
+        composable(
+            SachRoutes.LANGUAGE_SETTINGS,
+            enterTransition = {
+                slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, tween(300))
+            },
+            exitTransition = {
+                slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, tween(300))
+            },
+        ) {
+            LanguageSelectionScreen(
+                onLanguageSelected = { navController.popBackStack() },
             )
         }
 
@@ -415,6 +445,8 @@ fun MainScreen(rootNavController: NavHostController) {
                     ProfileSettingsScreen(
                         onNavigateToHelpSupport = { rootNavController.navigate(SachRoutes.HELP_SUPPORT) },
                         onNavigateToPrivacy = { rootNavController.navigate(SachRoutes.PRIVACY) },
+                        onNavigateToEditProfile = { rootNavController.navigate(SachRoutes.EDIT_PROFILE) },
+                        onNavigateToLanguage = { rootNavController.navigate(SachRoutes.LANGUAGE_SETTINGS) },
                         onLogout = {
                             rootNavController.navigate(SachRoutes.LOGIN) {
                                 popUpTo(0) { inclusive = true }

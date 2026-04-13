@@ -44,6 +44,13 @@ fun AccountHealthScreen(
             onBackClick = onNavigateBack,
         )
 
+        if (health == null) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = colors.primary)
+            }
+            return@Column
+        }
+
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -83,7 +90,7 @@ fun AccountHealthScreen(
                     Spacer(Modifier.height(16.dp))
                     // Progress bar
                     LinearProgressIndicator(
-                        progress = { health.riskIndex / 100f },
+                        progress = { health.riskIndex.toFloat() / 100f },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(8.dp)
@@ -103,7 +110,7 @@ fun AccountHealthScreen(
                     SachCard(modifier = Modifier.weight(1f)) {
                         Text("Order Drop", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                         Text(
-                            "${health.orderDropPercent}%",
+                            "${health.orderDropPercent}",
                             style = MaterialTheme.typography.headlineSmall,
                             color = colors.onBackground,
                             fontWeight = FontWeight.Bold,
@@ -113,7 +120,7 @@ fun AccountHealthScreen(
                     SachCard(modifier = Modifier.weight(1f)) {
                         Text("Reach Score", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                         Text(
-                            "${health.reachScore.toInt()}",
+                            "${health.reachScore}",
                             style = MaterialTheme.typography.headlineSmall,
                             color = colors.onBackground,
                             fontWeight = FontWeight.Bold,
@@ -144,11 +151,11 @@ fun AccountHealthScreen(
                         verticalAlignment = Alignment.Bottom,
                     ) {
                         health.activityBaseline.forEachIndexed { i, value ->
-                            val max = health.activityBaseline.max()
+                            val max = health.activityBaseline.max().toFloat()
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .fillMaxHeight(value / max)
+                                    .fillMaxHeight(value.toFloat() / max)
                                     .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
                                     .background(
                                         if (i == health.activityBaseline.lastIndex)

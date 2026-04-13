@@ -152,62 +152,69 @@ fun EarningsHubScreen(
             // ── SACH AI Insight ──
             item {
                 SachCard(accentColor = colors.primary) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            Icons.Filled.AutoAwesome,
-                            null,
-                            tint = colors.primary,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
+                    val insight = uiState.insight
+                    if (insight == null) {
+                        Box(modifier = Modifier.fillMaxWidth().height(100.dp), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(color = colors.primary)
+                        }
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                Icons.Filled.AutoAwesome,
+                                null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                "SACH Insight",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = colors.primary,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
                         Text(
-                            "SACH Insight",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = colors.primary,
-                            fontWeight = FontWeight.Bold,
+                            insight.summary,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurface,
                         )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        uiState.insight.summary,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.onSurface,
-                    )
 
-                    if (uiState.insight.anomalies.isNotEmpty()) {
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            "Anomalies Detected",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = StatusAmber,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        uiState.insight.anomalies.forEach { anomaly ->
-                            Row(
-                                modifier = Modifier.padding(vertical = 2.dp),
-                                verticalAlignment = Alignment.Top,
-                            ) {
-                                Text("•", color = StatusAmber, modifier = Modifier.padding(end = 8.dp))
-                                Text(
-                                    anomaly,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colors.onSurfaceVariant,
-                                )
+                        if (insight.anomalies.isNotEmpty()) {
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                "Anomalies Detected",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = StatusAmber,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            insight.anomalies.forEach { anomaly ->
+                                Row(
+                                    modifier = Modifier.padding(vertical = 2.dp),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Text("•", color = StatusAmber, modifier = Modifier.padding(end = 8.dp))
+                                    Text(
+                                        anomaly.description,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant,
+                                    )
+                                }
                             }
                         }
-                    }
 
-                    Spacer(Modifier.height(8.dp))
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = colors.primaryContainer.copy(alpha = 0.5f),
-                    ) {
-                        Text(
-                            uiState.insight.recommendation,
-                            modifier = Modifier.padding(12.dp),
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                            color = colors.primary,
-                        )
+                        Spacer(Modifier.height(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = colors.primaryContainer.copy(alpha = 0.5f),
+                        ) {
+                            Text(
+                                insight.recommendation ?: "No specific recommendation at this time.",
+                                modifier = Modifier.padding(12.dp),
+                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                                color = colors.primary,
+                            )
+                        }
                     }
                 }
             }

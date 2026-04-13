@@ -1,6 +1,7 @@
 package com.sach.app.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.sach.app.data.local.MockData
 import com.sach.app.data.model.*
 import com.sach.app.data.repository.*
@@ -8,6 +9,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 // ============================================================================
@@ -25,7 +27,9 @@ data class DashboardUiState(
     val totalSize: String = MockData.totalSizeMb,
     val nextStepTitle: String = "Verify Your Recent Appeal",
     val nextStepDescription: String = "Case #882-TA is awaiting a digital signature to proceed to final review.",
-    val collectiveSignals: List<CollectiveSignal> = MockData.collectiveSignals,
+    val collectiveSignals: List<CollectiveSignal> = emptyList(),
+    val isLoading: Boolean = true,
+    val error: String? = null
 )
 
 @HiltViewModel
@@ -37,6 +41,28 @@ class DashboardViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(DashboardUiState())
     val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
+
+    init {
+        loadData()
+    }
+
+    private fun loadData() {
+        viewModelScope.launch {
+            val signalsResult = collectiveSignalRepository.getActiveSignals()
+            if (signalsResult.isSuccess) {
+                _uiState.value = _uiState.value.copy(
+                    collectiveSignals = signalsResult.getOrDefault(emptyList()),
+                    isLoading = false
+                )
+            } else {
+                _uiState.value = _uiState.value.copy(
+                    collectiveSignals = emptyList(),
+                    isLoading = false,
+                    error = signalsResult.exceptionOrNull()?.message
+                )
+            }
+        }
+    }
 }
 
 // ============================================================================
@@ -50,7 +76,8 @@ data class EarningsUiState(
     val selectedPlatform: GigPlatform? = null,
     val earnings: List<Earning> = MockData.earningsBreakdown,
     val period: String = "This Week",
-    val insight: EarningsInsight = MockData.earningsInsight,
+    val insight: EarningsInsight? = null,
+    val isLoadingInsight: Boolean = true
 )
 
 @HiltViewModel
@@ -60,6 +87,20 @@ class EarningsViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(EarningsUiState())
     val uiState: StateFlow<EarningsUiState> = _uiState.asStateFlow()
+
+    init {
+        loadInsight()
+    }
+
+    private fun loadInsight() {
+        viewModelScope.launch {
+            val insightResult = earningsRepository.getEarningsInsight()
+            _uiState.value = _uiState.value.copy(
+                insight = insightResult.getOrNull(), // Remove MockData fallback
+                isLoadingInsight = false
+            )
+        }
+    }
 
     fun selectPlatform(platform: GigPlatform?) {
         val filtered = earningsRepository.getEarningsForPlatform(platform)
@@ -134,7 +175,9 @@ class DocumentsViewModel @Inject constructor(
 // ============================================================================
 
 data class AccountHealthUiState(
-    val health: AccountHealth = MockData.accountHealthData,
+    val health: AccountHealth? = null,
+    val isLoading: Boolean = true,
+    val error: String? = null
 )
 
 @HiltViewModel
@@ -144,4 +187,26 @@ class AccountHealthViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(AccountHealthUiState())
     val uiState: StateFlow<AccountHealthUiState> = _uiState.asStateFlow()
+
+    init {
+        loadHealthData()
+    }
+
+    private fun loadHealthData() {
+        viewModelScope.launch {
+            val healthResult = accountHealthRepository.getAccountHealth()
+            if (healthResult.isSuccess) {
+                _uiState.value = _uiState.value.copy(
+                    health = healthResult.getOrNull(),
+                    isLoading = false
+                )
+            } else {
+                _uiState.value = _uiState.value.copy(
+                    health = null,
+                    isLoading = false,
+                    error = healthResult.exceptionOrNull()?.message
+                )
+            }
+        }
+    }
 }

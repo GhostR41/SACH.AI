@@ -17,11 +17,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sach.app.ui.theme.SachTheme
 
 enum class ButtonVariant { Primary, Secondary, Tertiary }
+
+/**
+ * Alias so callers can reference `SachButtonVariant.PRIMARY` / `.SECONDARY`
+ * without colliding with the internal `ButtonVariant` enum.
+ */
+object SachButtonVariant {
+    val PRIMARY = ButtonVariant.Primary
+    val SECONDARY = ButtonVariant.Secondary
+    val TERTIARY = ButtonVariant.Tertiary
+}
 
 /**
  * SACH Brand Button — "The Resilient Sanctuary"
@@ -39,6 +50,7 @@ fun SachButton(
     fullWidth: Boolean = true,
     enabled: Boolean = true,
     loading: Boolean = false,
+    icon: ImageVector? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -82,13 +94,27 @@ fun SachButton(
                         strokeWidth = 2.dp,
                     )
                 } else {
-                    Text(
-                        text = text,
-                        color = colors.onPrimary,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                        ),
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        if (icon != null) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = colors.onPrimary,
+                            )
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Text(
+                            text = text,
+                            color = colors.onPrimary,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
+                    }
                 }
             }
         }
@@ -109,11 +135,25 @@ fun SachButton(
                     .padding(vertical = 14.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = text,
-                    color = colors.onSurface,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    if (icon != null) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                            tint = colors.onSurface,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                    }
+                    Text(
+                        text = text,
+                        color = colors.onSurface,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    )
+                }
             }
         }
 
@@ -123,6 +163,15 @@ fun SachButton(
                 modifier = modifier,
                 enabled = enabled,
             ) {
+                if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                        tint = colors.primary,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
                 Text(
                     text = text,
                     color = colors.primary,

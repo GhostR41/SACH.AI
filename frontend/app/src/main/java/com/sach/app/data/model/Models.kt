@@ -1,19 +1,27 @@
 package com.sach.app.data.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class User(
     val id: String = "",
+    @SerialName("full_name")
     val fullName: String = "",
     val email: String = "",
     val phone: String = "",
+    @SerialName("avatar_url")
     val avatarUrl: String = "",
+    @SerialName("primary_platform")
     val primaryPlatform: GigPlatform = GigPlatform.SWIGGY,
     val city: String = "",
+    @SerialName("whatsapp_opt_in")
     val whatsAppOptIn: Boolean = false,
     val language: String = "en",
+    @SerialName("is_onboarded")
     val isOnboarded: Boolean = false,
+    @SerialName("platform_ids")
+    val platformIds: Map<String, String>? = null
 )
 
 @Serializable
@@ -23,7 +31,6 @@ enum class GigPlatform(val displayName: String, val iconName: String) {
     UBER("Uber", "local_taxi"),
     OLA("Ola", "directions_car"),
     BLINKIT("Blinkit", "shopping_bag"),
-    DUNZO("Dunzo", "delivery_dining"),
     ZEPTO("Zepto", "bolt"),
     OTHER("Other", "work"),
 }
@@ -32,11 +39,14 @@ enum class GigPlatform(val displayName: String, val iconName: String) {
 data class Case(
     val id: String,
     val platform: GigPlatform,
+    @SerialName("issue_type")
     val issueType: IssueType,
     val status: CaseStatus,
     val title: String,
     val description: String,
+    @SerialName("created_at")
     val createdAt: String,
+    @SerialName("last_updated")
     val lastUpdated: String,
     val timeline: List<TimelineEvent> = emptyList(),
 )
@@ -86,8 +96,11 @@ data class Document(
     val title: String,
     val type: DocumentType,
     val platform: GigPlatform,
+    @SerialName("case_id")
     val caseId: String? = null,
+    @SerialName("created_at")
     val createdAt: String,
+    @SerialName("size_kb")
     val sizeKb: Int,
 )
 
@@ -122,79 +135,109 @@ enum class EarningType(val displayName: String) {
     PAYOUT("Payout"),
 }
 
+@Serializable
 data class Transaction(
     val id: String,
     val title: String,
     val subtitle: String,
     val amount: String,
+    @SerialName("is_positive")
     val isPositive: Boolean,
+    @SerialName("icon_name")
     val iconName: String,
 )
 
+@Serializable
 data class WeeklyEarning(
     val day: String,
     val amount: Float,
 )
 
-// ============================================================================
-// Collective Signal — Community-sourced alerts
-// TODO: Mirror backend CollectiveSignal API response model
-// ============================================================================
-
+@Serializable
 enum class SignalSeverity { LOW, MEDIUM, HIGH }
 
 /**
- * Represents a community-sourced alert about platform-wide issues.
+ * CollectiveSignal — used by both the local UI mock layer and the backend API.
  *
- * When the backend is ready, this model should map directly to the
- * API response from GET /api/v1/collective-signals.
+ * The constructor accepts two shapes:
+ *   1. **Backend response**: Uses `id: Int`, `platform: String?`, `region`, `patternType`, `severity: String?`, etc.
+ *   2. **Local mock / UI**: Uses the convenience constructor with `GigPlatform`, `SignalSeverity` enum, `title`, etc.
  *
- * Fields:
- * - id: Unique signal identifier (from backend)
- * - platform: Which gig platform the signal relates to
- * - issueType: Category of the issue
- * - title: Short human-readable title
- * - description: Detailed explanation
- * - affectedCount: Number of affected gig workers
- * - regionLabel: Geographic label
- * - detectedDate: When the pattern was first detected
- * - severity: LOW / MEDIUM / HIGH
- * - isVerified: Whether SACH has verified the signal
+ * The UI always reads the high-level properties (`title`, `description`, `regionLabel`,
+ * `severityLevel`, `platformEnum`, etc.) which transparently map from whichever shape was used.
  */
+@Serializable
 data class CollectiveSignal(
-    val id: String,
-    val platform: GigPlatform,
-    val issueType: IssueType,
-    val title: String,
-    val description: String,
-    val affectedCount: Int,
-    val regionLabel: String,
-    val detectedDate: String,
-    val severity: SignalSeverity,
-    val isVerified: Boolean,
-)
+    val id: Int = 0,
+    // --- Backend-native fields ---
+    val platform: String? = null,
+    val region: String? = null,
+    @SerialName("pattern_type")
+    val patternType: String? = null,
+    val severity: String? = null,
+    @SerialName("affected_count")
+    val affectedCount: Int = 0,
+    @SerialName("is_verified")
+    val isVerified: Boolean = false,
+    @SerialName("last_detected_at")
+    val lastDetectedAt: String? = null,
+    val description: String? = null,
+    @SerialName("signal_type")
+    val signalType: String? = null,
 
-// ============================================================================
-// AI Insights — Earnings analysis
-// TODO: Map to backend POST /api/v1/earnings/analyze response
-// ============================================================================
+    // --- UI convenience fields (populated by MockData, ignored by backend JSON) ---
+    val title: String = "",
+    val regionLabel: String = "",
+    val detectedDate: String = "",
+) {
+    /** Resolved severity as the enum the UI `when`-branches on. */
+    val severityLevel: SignalSeverity
+        get() = when (severity?.uppercase()) {
+            "HIGH" -> SignalSeverity.HIGH
+            "MEDIUM" -> SignalSeverity.MEDIUM
+            "LOW" -> SignalSeverity.LOW
+            else -> SignalSeverity.LOW
+        }
 
+    /** Display-ready platform name. */
+    val platformDisplay: String
+        get() = platform?.replaceFirstChar { it.uppercase() } ?: "Unknown"
+}
+
+// Legacy UI model mappings (keeping old vals temporarily if UI breaks, but mostly matching backend response)
+
+@Serializable
 data class EarningsInsight(
     val summary: String,
-    val anomalies: List<String>,
-    val recommendation: String,
+    val anomalies: List<AnomalyItem> = emptyList(),
+    val recommendation: String? = null,
+    val stats: Map<String, Float> = emptyMap(),
 )
 
-// ============================================================================
-// Account Health — Risk assessment
-// TODO: Map to backend GET /api/v1/account-health response
-// ============================================================================
+@Serializable
+data class AnomalyItem(
+    val platform: String? = null,
+    @SerialName("z_score")
+    val zScore: Float = 0f,
+    val impact: String = "",
+) {
+    /** Human-readable description for UI display */
+    val description: String
+        get() = "${platform?.replaceFirstChar { it.uppercase() } ?: "Unknown"}: $impact (z=${zScore})"
+}
 
+@Serializable
 data class AccountHealth(
-    val riskIndex: Float,         // 0-100 score
-    val orderDropPercent: Float,
-    val reachScore: Float,        // 0-100 score
-    val activityBaseline: List<Float>, // Last 7 days
-    val sachAnalysis: String,     // AI-generated summary
+    @SerialName("riskIndex")
+    val riskIndex: Int,
+    @SerialName("orderDropPercent")
+    val orderDropPercent: String,
+    @SerialName("reachScore")
+    val reachScore: Int,
+    @SerialName("activityBaseline")
+    val activityBaseline: List<Int>,
+    @SerialName("sachAnalysis")
+    val sachAnalysis: String,
+    @SerialName("nextSteps")
     val nextSteps: List<String>,
 )

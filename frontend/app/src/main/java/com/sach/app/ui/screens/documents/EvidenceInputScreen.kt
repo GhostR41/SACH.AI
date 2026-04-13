@@ -1,5 +1,8 @@
 package com.sach.app.ui.screens.documents
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,16 +17,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.sach.app.data.model.GigPlatform
 import com.sach.app.ui.components.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EvidenceInputScreen(
     onNavigateBack: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     var selectedType by remember { mutableStateOf("Screenshot") }
+    var selectedPlatform by remember { mutableStateOf<GigPlatform?>(null) }
+    var platformMenuExpanded by remember { mutableStateOf(false) }
+    var description by remember { mutableStateOf("") }
+    var linkedCase by remember { mutableStateOf("") }
+    var selectedFileUri by remember { mutableStateOf<Uri?>(null) }
+    var selectedFileName by remember { mutableStateOf<String?>(null) }
+
+    // File picker launcher (Bug 3 fix)
+    val filePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        selectedFileUri = uri
+        selectedFileName = uri?.lastPathSegment?.substringAfterLast('/') ?: "Selected file"
+    }
 
     Column(
         modifier = Modifier
@@ -63,7 +81,7 @@ fun EvidenceInputScreen(
                 }
             }
 
-            // ── Upload Area ──
+            // ── Upload Area (Bug 3 fix: wired to file picker) ──
             item {
                 Box(
                     modifier = Modifier
@@ -72,39 +90,74 @@ fun EvidenceInputScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .border(
                             width = 2.dp,
-                            color = colors.outlineVariant.copy(alpha = 0.5f),
+                            color = if (selectedFileUri != null) colors.primary.copy(alpha = 0.5f)
+                                    else colors.outlineVariant.copy(alpha = 0.5f),
                             shape = RoundedCornerShape(16.dp),
                         )
-                        .background(colors.surfaceContainerLow)
-                        .clickable { /* TODO: Launch file picker */ },
+                        .background(
+                            if (selectedFileUri != null) colors.primaryContainer.copy(alpha = 0.3f)
+                            else colors.surfaceContainerLow
+                        )
+                        .clickable {
+                            // Launch system file picker
+                            val mimeType = when (selectedType) {
+                                "Screenshot" -> "image/*"
+                                "Document" -> "application/pdf"
+                                "Email" -> "*/*"
+                                else -> "*/*"
+                            }
+                            filePickerLauncher.launch(mimeType)
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Icon(
-                            Icons.Filled.CloudUpload,
-                            null,
-                            tint = colors.primary,
-                            modifier = Modifier.size(48.dp),
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            "Tap to upload or drag files here",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colors.onSurfaceVariant,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            "PNG, JPG, PDF up to 10MB",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.outline,
-                        )
+                        if (selectedFileUri != null) {
+                            Icon(
+                                Icons.Filled.CheckCircle,
+                                null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(48.dp),
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                selectedFileName ?: "File selected",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.primary,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "Tap to change file",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        } else {
+                            Icon(
+                                Icons.Filled.CloudUpload,
+                                null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(48.dp),
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                "Tap to upload or drag files here",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.onSurfaceVariant,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "PNG, JPG, PDF up to 10MB",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.outline,
+                            )
+                        }
                     }
                 }
             }
 
-            // ── Platform Selector ──
+            // ── Platform Selector (Bug 2 fix: dropdown instead of TextField) ──
             item {
                 Text(
                     "Related Platform",
@@ -113,12 +166,49 @@ fun EvidenceInputScreen(
                     fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(8.dp))
-                SachTextField(
-                    value = "",
-                    onValueChange = {},
-                    placeholder = "Select platform (e.g., Swiggy, Zomato)",
-                    leadingIcon = Icons.Filled.Business,
-                )
+                ExposedDropdownMenuBox(
+                    expanded = platformMenuExpanded,
+                    onExpandedChange = { platformMenuExpanded = !platformMenuExpanded },
+                ) {
+                    OutlinedTextField(
+                        value = selectedPlatform?.displayName ?: "",
+                        onValueChange = {},
+                        readOnly = true,
+                        placeholder = {
+                            Text("Select platform")
+                        },
+                        leadingIcon = {
+                            Icon(Icons.Filled.Business, null, tint = colors.onSurfaceVariant)
+                        },
+                        trailingIcon = {
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = platformMenuExpanded)
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = colors.primary,
+                            unfocusedBorderColor = colors.outlineVariant,
+                            focusedContainerColor = colors.surfaceContainerLow,
+                            unfocusedContainerColor = colors.surfaceContainerLow,
+                        ),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor(),
+                    )
+                    ExposedDropdownMenu(
+                        expanded = platformMenuExpanded,
+                        onDismissRequest = { platformMenuExpanded = false },
+                    ) {
+                        GigPlatform.entries.forEach { platform ->
+                            DropdownMenuItem(
+                                text = { Text(platform.displayName) },
+                                onClick = {
+                                    selectedPlatform = platform
+                                    platformMenuExpanded = false
+                                },
+                            )
+                        }
+                    }
+                }
             }
 
             // ── Description ──
@@ -131,8 +221,8 @@ fun EvidenceInputScreen(
                 )
                 Spacer(Modifier.height(8.dp))
                 SachTextField(
-                    value = "",
-                    onValueChange = {},
+                    value = description,
+                    onValueChange = { description = it },
                     placeholder = "Describe what this evidence shows...",
                     singleLine = false,
                     maxLines = 4,
@@ -149,8 +239,8 @@ fun EvidenceInputScreen(
                 )
                 Spacer(Modifier.height(8.dp))
                 SachTextField(
-                    value = "",
-                    onValueChange = {},
+                    value = linkedCase,
+                    onValueChange = { linkedCase = it },
                     placeholder = "Select an existing case",
                     leadingIcon = Icons.Filled.Link,
                 )
@@ -186,8 +276,11 @@ fun EvidenceInputScreen(
             // ── Submit CTA ──
             item {
                 SachButton(
-                    text = "Upload Evidence",
-                    onClick = { /* TODO */ },
+                    text = if (selectedFileUri != null) "Upload Evidence" else "Select a File First",
+                    onClick = {
+                        // TODO: Wire to repository upload when backend supports it
+                    },
+                    enabled = selectedFileUri != null && selectedPlatform != null,
                 )
             }
 
