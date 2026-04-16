@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sach.app.ui.components.*
+import com.sach.app.ui.i18n.tr
 
 // ============================================================================
 // Help & Support Screen
@@ -25,9 +26,16 @@ fun HelpSupportScreen(
     onNavigateBack: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val faqs = listOf(
+        tr("How does SACH protect my data?") to tr("SACH uses end-to-end encryption for all sensitive data. Your evidence files are stored securely and never shared with platforms without your explicit consent."),
+        tr("What happens after I file an appeal?") to tr("SACH generates a legally-structured appeal letter using AI. You review it, add your signature, and we help you send it through the proper channels."),
+        tr("Is SACH free to use?") to tr("SACH's core features — Health Check, Appeal Generator, and Collective Signal — are free for all gig workers. Premium features like priority legal review are coming soon."),
+        tr("Can SACH guarantee results?") to tr("SACH helps you exercise your existing legal rights. While we can't guarantee outcomes, our AI-powered appeals have a significantly higher success rate than unstructured complaints."),
+        tr("How does Collective Signal work?") to tr("When multiple workers on the same platform report similar issues, SACH aggregates and verifies these reports anonymously. This helps identify systemic problems."),
+    )
 
     Column(modifier = Modifier.fillMaxSize().background(colors.surface)) {
-        SachTopAppBar(title = "Help & Support", showBackButton = true, onBackClick = onNavigateBack)
+        SachTopAppBar(title = tr("Help & Support"), showBackButton = true, onBackClick = onNavigateBack)
 
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
@@ -38,7 +46,7 @@ fun HelpSupportScreen(
                 SachSearchBar(
                     query = "",
                     onQueryChange = {},
-                    placeholder = "Search help articles...",
+                    placeholder = tr("Search help articles..."),
                     leadingIcon = Icons.Filled.Search,
                 )
             }
@@ -46,7 +54,7 @@ fun HelpSupportScreen(
             // ── Quick Actions ──
             item {
                 Text(
-                    "Quick Actions",
+                    tr("Quick Actions"),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.onSurface,
                     fontWeight = FontWeight.Bold,
@@ -60,13 +68,13 @@ fun HelpSupportScreen(
                     SachCard(modifier = Modifier.weight(1f), onClick = { /* TODO: WhatsApp */ }) {
                         Icon(Icons.Filled.Chat, null, tint = colors.primary)
                         Spacer(Modifier.height(8.dp))
-                        Text("Chat with Us", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                        Text("WhatsApp support", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(tr("Chat with Us"), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(tr("WhatsApp support"), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
                     SachCard(modifier = Modifier.weight(1f), onClick = { /* TODO: Email */ }) {
                         Icon(Icons.Filled.Email, null, tint = colors.tertiary)
                         Spacer(Modifier.height(8.dp))
-                        Text("Email Support", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(tr("Email Support"), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                         Text("help@sach.app", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
                 }
@@ -76,20 +84,12 @@ fun HelpSupportScreen(
             item {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Frequently Asked Questions",
+                    tr("Frequently Asked Questions"),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.onSurface,
                     fontWeight = FontWeight.Bold,
                 )
             }
-
-            val faqs = listOf(
-                "How does SACH protect my data?" to "SACH uses end-to-end encryption for all sensitive data. Your evidence files are stored securely and never shared with platforms without your explicit consent.",
-                "What happens after I file an appeal?" to "SACH generates a legally-structured appeal letter using AI. You review it, add your signature, and we help you send it through the proper channels.",
-                "Is SACH free to use?" to "SACH's core features — Health Check, Appeal Generator, and Collective Signal — are free for all gig workers. Premium features like priority legal review are coming soon.",
-                "Can SACH guarantee results?" to "SACH helps you exercise your existing legal rights. While we can't guarantee outcomes, our AI-powered appeals have a significantly higher success rate than unstructured complaints.",
-                "How does Collective Signal work?" to "When multiple workers on the same platform report similar issues, SACH aggregates and verifies these reports anonymously. This helps identify systemic problems.",
-            )
 
             faqs.forEach { (question, answer) ->
                 item {
@@ -103,20 +103,20 @@ fun HelpSupportScreen(
                 SachCard {
                     SettingsRow(
                         icon = Icons.Outlined.Group,
-                        label = "Join SACH Community",
-                        subtitle = "Connect with other gig workers",
+                        label = tr("Join SACH Community"),
+                        subtitle = tr("Connect with other gig workers"),
                         onClick = { /* TODO */ },
                     )
                     SettingsRow(
                         icon = Icons.Outlined.School,
-                        label = "Know Your Rights",
-                        subtitle = "Legal education resources",
+                        label = tr("Know Your Rights"),
+                        subtitle = tr("Legal education resources"),
                         onClick = { /* TODO */ },
                     )
                     SettingsRow(
                         icon = Icons.Outlined.BugReport,
-                        label = "Report a Bug",
-                        subtitle = "Help us improve SACH",
+                        label = tr("Report a Bug"),
+                        subtitle = tr("Help us improve SACH"),
                         onClick = { /* TODO */ },
                     )
                 }

@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.sach.app.ui.i18n.tr
 
 enum class BottomTab(
     val label: String,
@@ -97,13 +98,13 @@ fun SachBottomNavBar(
                 ) {
                     Icon(
                         imageVector = if (isActive) tab.selectedIcon else tab.unselectedIcon,
-                        contentDescription = tab.label,
+                        contentDescription = tr(tab.label),
                         tint = iconColor,
                         modifier = Modifier.size(22.dp),
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = tab.label,
+                        text = tr(tab.label),
                         style = MaterialTheme.typography.labelSmall,
                         color = iconColor,
                     )

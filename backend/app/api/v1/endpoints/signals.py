@@ -16,6 +16,9 @@ router = APIRouter()
 class CollectiveSignalResponse(BaseModel):
     id: int
     platform: str | None
+    issueType: str | None = None
+    title: str | None = None
+    # Legacy fields retained for richer clients.
     region: str | None
     pattern_type: str | None
     severity: str | None
@@ -47,5 +50,22 @@ async def get_collective_signals(
 
     result = await db.execute(query)
     signals = result.scalars().all()
+    response: list[CollectiveSignalResponse] = []
+    for signal in signals:
+        issue_type = signal.pattern_type
+        response.append(
+            CollectiveSignalResponse(
+                id=signal.id,
+                platform=signal.platform,
+                issueType=issue_type,
+                title=f"{signal.platform or 'Platform'} {issue_type or 'signal'}",
+                region=signal.region,
+                pattern_type=signal.pattern_type,
+                severity=signal.severity,
+                affected_count=signal.affected_count,
+                is_verified=signal.is_verified,
+                last_detected_at=signal.last_detected_at,
+            )
+        )
 
-    return signals
+    return response

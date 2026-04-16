@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sach.app.ui.components.*
+import com.sach.app.ui.i18n.tr
 
 @Composable
 fun DocumentViewerScreen(
@@ -35,7 +36,7 @@ fun DocumentViewerScreen(
     Box(modifier = Modifier.fillMaxSize().background(colors.surface)) {
         Column(modifier = Modifier.fillMaxSize()) {
             SachTopAppBar(
-                title = "Document Viewer",
+                title = tr("Document Viewer"),
                 showBackButton = true,
                 onBackClick = onNavigateBack,
                 actions = {
@@ -93,83 +94,79 @@ fun DocumentViewerScreen(
                         .border(1.dp, colors.outlineVariant, RoundedCornerShape(8.dp))
                 ) {
                     Column {
-                        // View Controls
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(colors.surfaceDim.copy(alpha = 0.3f))
                                 .padding(horizontal = 12.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                                 Icon(Icons.Default.ZoomIn, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
                                 Icon(Icons.Default.ZoomOut, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
-                                Text("Page 1 of 4", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                                Text(tr("Page 1 of 4"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                             }
                             Icon(Icons.Default.Fullscreen, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
                         }
 
-                        // Content
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(24.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                            horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            // Header
                             Text(
-                                "IN THE SUPERIOR COURT OF APPEALS",
+                                tr("IN THE SUPERIOR COURT OF APPEALS"),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center,
-                                letterSpacing = 1.5.sp
+                                letterSpacing = 1.5.sp,
                             )
                             Text(
-                                "SACH JURISDICTION - CIVIL DIVISION",
+                                tr("SACH JURISDICTION - CIVIL DIVISION"),
                                 style = MaterialTheme.typography.labelSmall,
                                 textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(top = 4.dp)
+                                modifier = Modifier.padding(top = 4.dp),
                             )
-                            
+
                             Spacer(Modifier.height(16.dp))
                             HorizontalDivider(color = colors.onSurface, thickness = 1.dp)
                             Spacer(Modifier.height(12.dp))
 
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                 Column {
-                                    Text("JOHN DOE,", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-                                    Text("Appellant,", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 12.dp))
+                                    Text(tr("JOHN DOE,"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                    Text(tr("Appellant,"), style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 12.dp))
                                 }
-                                Text("CASE NO: 2024-CV-8821", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                Text(tr("CASE NO: 2024-CV-8821"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                             }
 
                             Spacer(Modifier.height(24.dp))
-                            
+
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(vertical = 8.dp),
-                                contentAlignment = Alignment.Center
+                                contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    "NOTICE OF APPEAL AND STATEMENT OF EVIDENCE",
+                                    tr("NOTICE OF APPEAL AND STATEMENT OF EVIDENCE"),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    textAlign = TextAlign.Center
+                                    textAlign = TextAlign.Center,
                                 )
                             }
 
                             Spacer(Modifier.height(16.dp))
 
                             Text(
-                                "COMES NOW the Appellant, through counsel, and hereby files this Notice of Appeal regarding the final judgment entered on September 15, 2024. The Appellant asserts that the lower court erred in its interpretation of Article 4, Section 12 of the Digital Records Act.",
+                                tr("COMES NOW the Appellant, through counsel, and hereby files this Notice of Appeal regarding the final judgment entered on September 15, 2024. The Appellant asserts that the lower court erred in its interpretation of Article 4, Section 12 of the Digital Records Act."),
                                 style = MaterialTheme.typography.bodySmall,
                                 lineHeight = 18.sp,
-                                color = colors.onSurfaceVariant
+                                color = colors.onSurfaceVariant,
                             )
 
-                            // Abstract lines for document look
                             Column(modifier = Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Box(modifier = Modifier.fillMaxWidth().height(4.dp).background(colors.surfaceContainer, CircleShape))
                                 Box(modifier = Modifier.fillMaxWidth(0.75f).height(4.dp).background(colors.surfaceContainer, CircleShape))
@@ -178,31 +175,25 @@ fun DocumentViewerScreen(
                             Spacer(Modifier.height(16.dp))
 
                             Text(
-                                "The evidence presented in Exhibit A demonstrates a clear failure of procedural notice. Furthermore, the screenshots captured on October 24 (attached as supplemental evidence) confirm the system status at the time of the alleged discrepancy.",
+                                tr("The evidence presented in Exhibit A demonstrates a clear failure of procedural notice. Furthermore, the screenshots captured on October 24 (attached as supplemental evidence) confirm the system status at the time of the alleged discrepancy."),
                                 style = MaterialTheme.typography.bodySmall,
                                 lineHeight = 18.sp,
-                                color = colors.onSurfaceVariant
+                                color = colors.onSurfaceVariant,
                             )
 
-                            // Signature block
                             Spacer(Modifier.height(48.dp))
                             Column(
                                 modifier = Modifier.align(Alignment.End).width(120.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
+                                horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(colors.onSurfaceVariant))
+                                Text(tr("/s/ Alexander Vance"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Light, modifier = Modifier.padding(top = 4.dp))
                                 Text(
-                                    "/s/ Alexander Vance",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Light,
-                                    modifier = Modifier.padding(top = 4.dp)
-                                )
-                                Text(
-                                    "Counsel for Appellant",
+                                    tr("Counsel for Appellant"),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontSize = 8.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.onSurfaceVariant
+                                    color = colors.onSurfaceVariant,
                                 )
                             }
                         }
@@ -257,7 +248,10 @@ fun DocumentViewerScreen(
                                 .border(1.dp, Color.White.copy(alpha = 0.4f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Default.OpenInFull, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
+                            Column {
+                                Text(tr("screenshot_24oct.jpg"), color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                Text(tr("Captured 14:22 PM"), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall, fontSize = 9.sp)
+                            }
                         }
                     }
                 }
@@ -286,12 +280,12 @@ fun DocumentViewerScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(Icons.Default.Share, contentDescription = null, tint = colors.onSurfaceVariant)
-                    Text("SHARE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(tr("SHARE"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 }
 
                 // Download (Primary)
                 SachButton(
-                    text = "Download PDF",
+                    text = tr("Download PDF"),
                     onClick = { /* TODO */ },
                     modifier = Modifier.weight(2f),
                     icon = Icons.Default.Download
@@ -303,7 +297,7 @@ fun DocumentViewerScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(Icons.Default.Print, contentDescription = null, tint = colors.onSurfaceVariant)
-                    Text("PRINT", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(tr("PRINT"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 }
             }
         }

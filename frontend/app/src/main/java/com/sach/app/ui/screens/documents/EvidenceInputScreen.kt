@@ -1,5 +1,6 @@
 package com.sach.app.ui.screens.documents
 
+import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,15 +19,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.platform.LocalContext
 import com.sach.app.data.model.GigPlatform
 import com.sach.app.ui.components.*
+import com.sach.app.viewmodel.EvidenceInputViewModel
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EvidenceInputScreen(
     onNavigateBack: () -> Unit,
+    prefilledCaseId: String? = null,
+    viewModel: EvidenceInputViewModel = hiltViewModel(),
 ) {
     val colors = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val uiState by viewModel.uiState.collectAsState()
     var selectedType by remember { mutableStateOf("Screenshot") }
     var selectedPlatform by remember { mutableStateOf<GigPlatform?>(null) }
     var platformMenuExpanded by remember { mutableStateOf(false) }
@@ -41,6 +51,18 @@ fun EvidenceInputScreen(
     ) { uri: Uri? ->
         selectedFileUri = uri
         selectedFileName = uri?.lastPathSegment?.substringAfterLast('/') ?: "Selected file"
+    }
+
+    LaunchedEffect(prefilledCaseId) {
+        if (!prefilledCaseId.isNullOrBlank()) {
+            linkedCase = prefilledCaseId
+        }
+    }
+
+    LaunchedEffect(uiState.uploadMessage, uiState.uploadError) {
+        if (uiState.uploadMessage != null || uiState.uploadError != null) {
+            // Message cleared by user action on next upload.
+        }
     }
 
     Column(
@@ -278,13 +300,41 @@ fun EvidenceInputScreen(
                 SachButton(
                     text = if (selectedFileUri != null) "Upload Evidence" else "Select a File First",
                     onClick = {
-                        // TODO: Wire to repository upload when backend supports it
+                        val uri = selectedFileUri ?: return@SachButton
+                        val fileName = selectedFileName ?: "evidence.bin"
+                        coroutineScope.launch {
+                            val bytes = context.readBytes(uri) ?: return@launch
+                            viewModel.uploadEvidence(fileName, bytes)
+                        }
                     },
-                    enabled = selectedFileUri != null && selectedPlatform != null,
+                    enabled = selectedFileUri != null && selectedPlatform != null && !uiState.isUploading,
+                    loading = uiState.isUploading,
                 )
+
+                if (uiState.uploadMessage != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = uiState.uploadMessage ?: "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.primary,
+                    )
+                }
+
+                if (uiState.uploadError != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = uiState.uploadError ?: "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.error,
+                    )
+                }
             }
 
             item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
+}
+
+private fun Context.readBytes(uri: Uri): ByteArray? {
+    return contentResolver.openInputStream(uri)?.use { it.readBytes() }
 }

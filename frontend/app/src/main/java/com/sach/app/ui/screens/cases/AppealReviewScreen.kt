@@ -19,19 +19,21 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sach.app.ui.components.*
+import com.sach.app.ui.i18n.tr
 
 @Composable
 fun AppealReviewScreen(
     onNavigateBack: () -> Unit,
+    onEdit: () -> Unit = {},
     onDownload: () -> Unit = {},
-    onShare: () -> Unit = {}
+    onShare: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
 
     Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
         Column(modifier = Modifier.fillMaxSize()) {
             SachTopAppBar(
-                title = "Review Appeal",
+                title = tr("Review Appeal"),
                 showBackButton = true,
                 onBackClick = onNavigateBack,
             ) {
@@ -59,14 +61,54 @@ fun AppealReviewScreen(
                             }
                             Spacer(Modifier.width(12.dp))
                             Column {
-                                Text("Identified Issue", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-                                Text("Low Acceptance Rate", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                Text(tr("Identified Issue"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                                Text(tr("Low Acceptance Rate"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                             }
                         }
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SachBadge(text = "DPDPA 2023 Sec 12", backgroundColor = colors.secondaryContainer, textColor = colors.onSecondaryContainer)
-                            SachBadge(text = "Right to Explanation", backgroundColor = colors.secondaryContainer, textColor = colors.onSecondaryContainer)
+                            SachBadge(text = tr("DPDPA 2023 Sec 12"), backgroundColor = colors.secondaryContainer, textColor = colors.onSecondaryContainer)
+                            SachBadge(text = tr("Right to Explanation"), backgroundColor = colors.secondaryContainer, textColor = colors.onSecondaryContainer)
+                        }
+                    }
+                }
+
+                SachCard(accentColor = colors.tertiary, elevated = false) {
+                    Text(
+                        tr("What to check before sending"),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.onSurface,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    listOf(
+                        tr("Confirm the issue matches your evidence."),
+                        tr("Edit the appeal if the platform, date, or facts are wrong."),
+                        tr("Download or share only after reviewing the final draft."),
+                    ).forEachIndexed { index, step ->
+                        Row(
+                            modifier = Modifier.padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.Top,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .background(colors.tertiaryContainer, RoundedCornerShape(6.dp)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = "${index + 1}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = colors.onTertiaryContainer,
+                                )
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                text = step,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                                modifier = Modifier.weight(1f),
+                            )
                         }
                     }
                 }
@@ -80,32 +122,32 @@ fun AppealReviewScreen(
                         .padding(24.dp)
                 ) {
                     IconButton(
-                        onClick = { /* TODO */ },
+                        onClick = onEdit,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .size(32.dp)
                             .background(colors.surfaceContainerHigh, RoundedCornerShape(8.dp))
                     ) {
-                        Icon(Icons.Filled.Edit, contentDescription = "Edit", modifier = Modifier.size(16.dp), tint = colors.primary)
+                        Icon(Icons.Filled.Edit, contentDescription = tr("Edit appeal"), modifier = Modifier.size(16.dp), tint = colors.primary)
                     }
 
                     Column {
-                        Text("FORMAL APPEAL DRAFT", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.outline)
+                        Text(tr("FORMAL APPEAL DRAFT"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.outline)
                         Spacer(Modifier.height(4.dp))
-                        Text("Date: October 24, 2024", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
+                        Text(tr("Date: October 24, 2024"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
                         Spacer(Modifier.height(16.dp))
                         Text(
-                            "To the Platform Compliance Team,\n\n" +
+                            tr("To the Platform Compliance Team,\n\n" +
                             "I am writing to formally contest the recent automated decision regarding my account status, specifically citing a Low Acceptance Rate as the primary cause for restricted access.\n\n" +
                             "Under the DPDPA 2023 (Section 12) and the principle of the Right to Explanation, I request a comprehensive breakdown of the algorithmic factors that contributed to this determination. My records indicate that external circumstances beyond my control—including technical latency and safety concerns—influenced these metrics.\n\n" +
                             "Furthermore, I am exercising my right to human intervention in the review of this automated decision. I believe that a manual audit will demonstrate my continued commitment to the platform's service standards.\n\n" +
                             "I look forward to your detailed response within the legally mandated timeframe.\n\n" +
-                            "Sincerely,",
+                            "Sincerely,"),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.onSurface
                         )
                         Spacer(Modifier.height(24.dp))
-                        Text("Digital Signature Applied", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.onSurface, modifier = Modifier.border(0.dp, colors.outline).padding(bottom = 4.dp))
+                        Text(tr("Digital Signature Applied"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.onSurface, modifier = Modifier.border(0.dp, colors.outline).padding(bottom = 4.dp))
                     }
                 }
             }
@@ -121,21 +163,21 @@ fun AppealReviewScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             SachButton(
-                text = "Download PDF",
+                text = tr("Download PDF"),
                 onClick = onDownload,
                 modifier = Modifier.fillMaxWidth(),
                 icon = Icons.Filled.Download,
                 variant = SachButtonVariant.PRIMARY
             )
             SachButton(
-                text = "Share via WhatsApp",
+                text = tr("Share via WhatsApp"),
                 onClick = onShare,
                 modifier = Modifier.fillMaxWidth(),
                 icon = Icons.Filled.Share,
                 variant = SachButtonVariant.SECONDARY
             )
             Text(
-                "GENERATED BY SACH AI",
+                tr("GENERATED BY SACH AI"),
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.outline,
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp)

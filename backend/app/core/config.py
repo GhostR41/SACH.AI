@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     SUPABASE_JWT_SECRET: str = ""
     DATABASE_URL: str = ""
 
+    # Translation Settings
+    GOOGLE_TRANSLATE_API_KEY: str = ""
+
     # AMD vLLM Settings
     VLLM_BASE_URL: str = ""
     VLLM_API_KEY: str | None = None
@@ -30,6 +33,7 @@ class Settings(BaseSettings):
 
     # Max File Size (5MB)
     MAX_FILE_SIZE_BYTES: int = 5 * 1024 * 1024
+    LOCAL_STORAGE_DIR: str = "storage"
 
     # --- Aliases consumed by the domain service layer ---
     # These properties bridge the new endpoint-layer field names with
@@ -72,6 +76,15 @@ class Settings(BaseSettings):
     def ocr_languages(self) -> str:
         """Tesseract language pack string."""
         return "eng+hin+tam"
+
+    @property
+    def supabase_jwt_secret(self) -> str:
+        """Lowercase alias retained for older tests/modules."""
+        return self.SUPABASE_JWT_SECRET
+
+    @supabase_jwt_secret.setter
+    def supabase_jwt_secret(self, value: str) -> None:
+        self.SUPABASE_JWT_SECRET = value
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -30,6 +30,7 @@ class PreferencesManager @Inject constructor(
         private val LANGUAGE_KEY = stringPreferencesKey("language")
         private val IS_ONBOARDED_KEY = booleanPreferencesKey("is_onboarded")
         private val IS_LOGGED_IN_KEY = booleanPreferencesKey("is_logged_in")
+        private val AUTH_TOKEN_KEY = stringPreferencesKey("auth_token")
     }
 
     // Language
@@ -57,5 +58,19 @@ class PreferencesManager @Inject constructor(
 
     suspend fun setLoggedIn(value: Boolean) {
         dataStore.edit { prefs -> prefs[IS_LOGGED_IN_KEY] = value }
+    }
+
+    val authToken: Flow<String?> = dataStore.data.map { prefs ->
+        prefs[AUTH_TOKEN_KEY]
+    }
+
+    suspend fun setAuthToken(token: String?) {
+        dataStore.edit { prefs ->
+            if (token.isNullOrBlank()) {
+                prefs.remove(AUTH_TOKEN_KEY)
+            } else {
+                prefs[AUTH_TOKEN_KEY] = token
+            }
+        }
     }
 }

@@ -24,6 +24,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.sach.app.ui.components.ButtonVariant
 import com.sach.app.ui.components.SachButton
 import com.sach.app.ui.components.SachTextField
+import com.sach.app.ui.i18n.tr
 import com.sach.app.ui.theme.ManropeFontFamily
 import com.sach.app.viewmodel.AuthViewModel
 
@@ -96,14 +97,14 @@ fun LoginScreen(
 
         // ── Welcome Text ──
         Text(
-            text = "Welcome to SACH",
+            text = tr("Welcome to SACH"),
             style = MaterialTheme.typography.headlineLarge,
             color = colors.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Empowering India's gig workers\nwith legal support.",
+            text = tr("Empowering India's gig workers\nwith legal support."),
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -116,8 +117,8 @@ fun LoginScreen(
         SachTextField(
             value = emailOrPhone,
             onValueChange = { emailOrPhone = it },
-            placeholder = "Phone or Email",
-            label = "Account Details",
+            placeholder = tr("Phone or Email"),
+            label = tr("Account Details"),
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -125,7 +126,7 @@ fun LoginScreen(
         SachTextField(
             value = password,
             onValueChange = { password = it },
-            placeholder = "Password",
+            placeholder = tr("Password"),
             isPassword = true,
         )
 
@@ -143,7 +144,7 @@ fun LoginScreen(
 
         // ── Primary CTA ──
         SachButton(
-            text = "Continue",
+            text = tr("Continue"),
             onClick = { viewModel.login(emailOrPhone, password) },
             loading = uiState.isLoading,
         )
@@ -157,14 +158,14 @@ fun LoginScreen(
         ) {
             TextButton(onClick = onNavigateToSignup) {
                 Text(
-                    text = "Create an account",
+                    text = tr("Create an account"),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.primary,
                 )
             }
             TextButton(onClick = onNavigateToForgotPassword) {
                 Text(
-                    text = "Forgot password?",
+                    text = tr("Forgot password?"),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.outline,
                 )
@@ -180,7 +181,7 @@ fun LoginScreen(
         ) {
             HorizontalDivider(modifier = Modifier.weight(1f), color = colors.surfaceContainerHigh)
             Text(
-                text = "  OR CONNECT VIA  ",
+                text = tr("  OR CONNECT VIA  "),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
                 color = colors.outline,
             )
@@ -195,13 +196,13 @@ fun LoginScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SachButton(
-                text = "Google",
+                text = tr("Google"),
                 onClick = { /* TODO: Google Sign-In */ },
                 variant = ButtonVariant.Secondary,
                 modifier = Modifier.weight(1f),
             )
             SachButton(
-                text = "Apple",
+                text = tr("Apple"),
                 onClick = { /* TODO: Apple Sign-In */ },
                 variant = ButtonVariant.Secondary,
                 modifier = Modifier.weight(1f),
@@ -212,7 +213,7 @@ fun LoginScreen(
 
         // ── Terms footer ──
         Text(
-            text = "By continuing, you agree to SACH's Terms of Service and Privacy Policy.",
+            text = tr("By continuing, you agree to SACH's Terms of Service and Privacy Policy."),
             style = MaterialTheme.typography.bodySmall,
             color = colors.outlineVariant,
             textAlign = TextAlign.Center,

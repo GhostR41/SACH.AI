@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sach.app.ui.components.SachButton
 import com.sach.app.ui.components.SachTextField
+import com.sach.app.ui.i18n.tr
 import com.sach.app.viewmodel.AuthViewModel
 
 @Composable
@@ -43,21 +44,21 @@ fun ForgotPasswordScreen(
                 .padding(top = 8.dp),
         ) {
             IconButton(onClick = onNavigateBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = colors.onSurface)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back"), tint = colors.onSurface)
             }
         }
 
         Spacer(modifier = Modifier.height(48.dp))
 
         Text(
-            text = "Forgot Password?",
+            text = tr("Forgot Password?"),
             style = MaterialTheme.typography.headlineLarge,
             color = colors.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "Enter your registered phone number or email. We'll send you a link to reset your password.",
+            text = tr("Enter your registered phone number or email. We'll send you a link to reset your password."),
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -69,8 +70,8 @@ fun ForgotPasswordScreen(
         SachTextField(
             value = emailOrPhone,
             onValueChange = { emailOrPhone = it },
-            placeholder = "Phone or Email",
-            label = "Recovery Details",
+            placeholder = tr("Phone or Email"),
+            label = tr("Recovery Details"),
         )
 
         if (uiState.resetSent) {
@@ -80,7 +81,7 @@ fun ForgotPasswordScreen(
                 elevated = false,
             ) {
                 Text(
-                    text = "✓ Reset link sent! Check your email or SMS.",
+                    text = tr("✓ Reset link sent! Check your email or SMS."),
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = colors.primary,
                 )
@@ -95,7 +96,7 @@ fun ForgotPasswordScreen(
         Spacer(modifier = Modifier.height(28.dp))
 
         SachButton(
-            text = "Send Reset Link",
+            text = tr("Send Reset Link"),
             onClick = { viewModel.forgotPassword(emailOrPhone) },
             loading = uiState.isLoading,
         )
@@ -104,7 +105,7 @@ fun ForgotPasswordScreen(
 
         TextButton(onClick = onNavigateBack) {
             Text(
-                text = "Back to Login",
+                text = tr("Back to Login"),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.outline,
             )

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import jwt
 from fastapi.testclient import TestClient
+from unittest.mock import AsyncMock, patch
 
 from app.core.config import get_settings
 from app.main import app
@@ -116,3 +117,79 @@ def test_validation_error_envelope() -> None:
     assert body["success"] is False
     assert body["error"]["code"] == 422
     assert isinstance(body["error"]["message"], str)
+
+
+def test_translate_identity_when_key_missing() -> None:
+    client = TestClient(app)
+    settings = get_settings()
+    original_key = settings.GOOGLE_TRANSLATE_API_KEY
+    settings.GOOGLE_TRANSLATE_API_KEY = ""
+    try:
+        response = client.post(
+            "/api/v1/translate/",
+            json={
+                "text": "Hello from SACH",
+                "target_language": "hi",
+            },
+        )
+    finally:
+        settings.GOOGLE_TRANSLATE_API_KEY = original_key
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["provider"] == "identity"
+    assert body["translated_text"] == "Hello from SACH"
+
+
+def test_translate_google_provider_with_mocked_upstream() -> None:
+    class MockGoogleResponse:
+        status_code = 200
+
+        @staticmethod
+        def json() -> dict:
+            return {
+                "data": {
+                    "translations": [
+                        {
+                            "translatedText": "SACH ki taraf se namaskar",
+                            "detectedSourceLanguage": "en",
+                        }
+                    ]
+                }
+            }
+
+    client = TestClient(app)
+    settings = get_settings()
+    original_key = settings.GOOGLE_TRANSLATE_API_KEY
+    settings.GOOGLE_TRANSLATE_API_KEY = "unit-test-key"
+
+    try:
+        with patch("app.api.v1.endpoints.translations.httpx.AsyncClient.post", new=AsyncMock(return_value=MockGoogleResponse())):
+            response = client.post(
+                "/api/v1/translate/",
+                json={
+                    "text": "Hello from SACH",
+                    "target_language": "hi",
+                },
+            )
+    finally:
+        settings.GOOGLE_TRANSLATE_API_KEY = original_key
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["provider"] == "google"
+    assert body["translated_text"] == "SACH ki taraf se namaskar"
+    assert body["source_language"] == "en"
+
+
+def test_evidence_upload_text_contract() -> None:
+    client = TestClient(app)
+    response = client.post(
+        "/api/v1/evidence/upload",
+        files={"file": ("note.txt", b"Swiggy payout penalty 250 rupees", "text/plain")},
+    )
+
+    assert response.status_code == 201
+    body = response.json()
+    assert {"id", "status"}.issubset(body.keys())
+    assert body["status"] == "processed"

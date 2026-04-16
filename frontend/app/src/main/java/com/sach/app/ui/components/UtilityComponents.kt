@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sach.app.ui.i18n.tr
 
 /**
  * Settings row item — Icon + Label + optional badge + chevron.
@@ -49,7 +50,7 @@ fun SettingsRow(
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = label,
+                contentDescription = tr(label),
                 tint = iconTint,
                 modifier = Modifier.size(20.dp),
             )
@@ -59,13 +60,13 @@ fun SettingsRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = label,
+                text = tr(label),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             if (subtitle != null) {
                 Text(
-                    text = subtitle,
+                    text = tr(subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -118,12 +119,12 @@ fun StepIndicator(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
-            text = "Step $currentStep",
+            text = tr("Step") + " $currentStep",
             style = MaterialTheme.typography.labelLarge,
             color = colors.primary,
         )
         Text(
-            text = "of $totalSteps",
+            text = tr("of") + " $totalSteps",
             style = MaterialTheme.typography.labelMedium,
             color = colors.outline,
         )
@@ -146,7 +147,7 @@ fun SachBadge(
         color = backgroundColor,
     ) {
         Text(
-            text = text,
+            text = tr(text),
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = textColor,
@@ -174,7 +175,7 @@ fun PlatformFilterChip(
         color = bgColor,
     ) {
         Text(
-            text = label,
+            text = tr(label),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             style = MaterialTheme.typography.labelLarge,
             color = textColor,
@@ -221,13 +222,13 @@ fun SachToggle(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = label,
+                text = tr(label),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             if (subtitle != null) {
                 Text(
-                    text = subtitle,
+                    text = tr(subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

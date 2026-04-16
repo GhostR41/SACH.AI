@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sach.app.ui.theme.SachTheme
+import com.sach.app.ui.i18n.tr
 
 enum class ButtonVariant { Primary, Secondary, Tertiary }
 
@@ -108,7 +109,7 @@ fun SachButton(
                             Spacer(Modifier.width(8.dp))
                         }
                         Text(
-                            text = text,
+                            text = tr(text),
                             color = colors.onPrimary,
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
@@ -149,7 +150,7 @@ fun SachButton(
                         Spacer(Modifier.width(8.dp))
                     }
                     Text(
-                        text = text,
+                        text = tr(text),
                         color = colors.onSurface,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     )
@@ -173,7 +174,7 @@ fun SachButton(
                     Spacer(Modifier.width(8.dp))
                 }
                 Text(
-                    text = text,
+                    text = tr(text),
                     color = colors.primary,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                 )

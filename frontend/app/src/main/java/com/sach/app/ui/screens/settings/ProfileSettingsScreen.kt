@@ -1,5 +1,7 @@
 package com.sach.app.ui.screens.settings
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -13,22 +15,39 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sach.app.data.local.MockData
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.sach.app.ui.components.*
+import com.sach.app.viewmodel.ProfileSettingsViewModel
 
 @Composable
 fun ProfileSettingsScreen(
     onNavigateToHelpSupport: () -> Unit,
     onNavigateToPrivacy: () -> Unit,
-    onNavigateToEditProfile: () -> Unit = {},
-    onNavigateToLanguage: () -> Unit = {},
+    onNavigateToEditProfile: () -> Unit,
+    onNavigateToLanguage: () -> Unit,
     onLogout: () -> Unit,
+    viewModel: ProfileSettingsViewModel = hiltViewModel(),
 ) {
     val colors = MaterialTheme.colorScheme
-    val user = MockData.currentUser
+    val context = LocalContext.current
+    val uiState by viewModel.uiState.collectAsState()
+    val user = uiState.user
+
+    if (uiState.isLoading) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(colors.surface),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator(color = colors.primary)
+        }
+        return
+    }
 
     Column(modifier = Modifier.fillMaxSize().background(colors.surface)) {
         SachTopAppBar(title = "Profile", showAvatar = false)
@@ -53,7 +72,7 @@ fun ProfileSettingsScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                user.fullName.first().toString(),
+                                user?.fullName?.firstOrNull()?.toString() ?: "?",
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = colors.primary,
                                 fontWeight = FontWeight.Bold,
@@ -62,18 +81,18 @@ fun ProfileSettingsScreen(
                         Spacer(Modifier.width(16.dp))
                         Column {
                             Text(
-                                user.fullName,
+                                user?.fullName ?: "",
                                 style = MaterialTheme.typography.titleLarge,
                                 color = colors.onSurface,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                "${user.primaryPlatform.displayName} Partner · ${user.city}",
+                                "${user?.primaryPlatform?.displayName ?: ""} Partner · ${user?.city ?: ""}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                             )
                             Text(
-                                user.email,
+                                user?.email ?: "",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = colors.outline,
                             )
@@ -110,7 +129,12 @@ fun ProfileSettingsScreen(
                         icon = Icons.Outlined.Notifications,
                         label = "Notifications",
                         subtitle = "Push, WhatsApp alerts",
-                        onClick = { /* TODO: Notification settings screen */ },
+                        onClick = {
+                            val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            }
+                            context.startActivity(intent)
+                        },
                     )
                 }
             }

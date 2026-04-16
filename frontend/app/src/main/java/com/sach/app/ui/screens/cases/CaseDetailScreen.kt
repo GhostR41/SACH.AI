@@ -28,6 +28,7 @@ import com.sach.app.viewmodel.CasesViewModel
 fun CaseDetailScreen(
     caseId: String,
     onNavigateBack: () -> Unit,
+    onNavigateToEvidenceInput: (String?) -> Unit,
     viewModel: CasesViewModel = hiltViewModel(),
 ) {
     val colors = MaterialTheme.colorScheme
@@ -118,7 +119,7 @@ fun CaseDetailScreen(
                 // ── Actions ──
                 item {
                     Spacer(Modifier.height(8.dp))
-                    SachButton(text = "Add Evidence", onClick = { /* TODO */ })
+                    SachButton(text = "Add Evidence", onClick = { onNavigateToEvidenceInput(case.id) })
                     Spacer(Modifier.height(8.dp))
                     SachButton(
                         text = "Send Follow-up",

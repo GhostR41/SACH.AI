@@ -1,5 +1,7 @@
 package com.sach.app.core.di
 
+import com.sach.app.BuildConfig
+import com.sach.app.data.local.PreferencesManager
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -11,13 +13,13 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.runBlocking
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-
-    private const val BASE_URL = "http://10.0.2.2:8000/api/v1/"
 
     @Provides
     @Singleton
@@ -31,14 +33,14 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuthInterceptor(): Interceptor {
+    fun provideAuthInterceptor(preferencesManager: PreferencesManager): Interceptor {
         return Interceptor { chain ->
-            // Stub JWT Interceptor for testing live connectivity
-            // Replace "dummy_developer_token" with an actual user token during local dev 
-            // or eventually fetch dynamically from Supabase Auth manager.
-            val dummyJwt = "dummy_developer_token"
+            val persistedToken = runBlocking {
+                preferencesManager.authToken.firstOrNull()
+            }
+            val token = persistedToken ?: BuildConfig.DEV_BEARER_TOKEN
             val newRequest = chain.request().newBuilder()
-                .addHeader("Authorization", "Bearer $dummyJwt")
+                .addHeader("Authorization", "Bearer $token")
                 .build()
             chain.proceed(newRequest)
         }
@@ -61,7 +63,7 @@ object NetworkModule {
     fun provideRetrofit(okHttpClient: OkHttpClient, json: Json): Retrofit {
         val contentType = "application/json".toMediaType()
         return Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(BuildConfig.API_BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(json.asConverterFactory(contentType))
             .build()

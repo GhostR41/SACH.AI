@@ -18,6 +18,14 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
+        val apiBaseUrl = (project.findProperty("SACH_API_BASE_URL") as String?)
+            ?: "http://10.72.96.99:8000/api/v1/"
+        val devBearerToken = (project.findProperty("SACH_DEV_BEARER_TOKEN") as String?)
+            ?: "dev_local_token"
+
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        buildConfigField("String", "DEV_BEARER_TOKEN", "\"$devBearerToken\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -46,6 +54,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }

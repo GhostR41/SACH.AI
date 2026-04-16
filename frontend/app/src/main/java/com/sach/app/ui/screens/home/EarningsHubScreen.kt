@@ -111,8 +111,8 @@ fun EarningsHubScreen(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.Bottom,
                     ) {
+                        val maxEarning = uiState.weeklyEarnings.maxOfOrNull { it.amount }?.coerceAtLeast(1f) ?: 1f
                         uiState.weeklyEarnings.forEachIndexed { i, earning ->
-                            val maxEarning = uiState.weeklyEarnings.maxOf { it.amount }
                             val heightFraction = earning.amount / maxEarning
                             Column(
                                 modifier = Modifier.weight(1f),

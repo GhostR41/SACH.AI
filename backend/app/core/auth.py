@@ -12,21 +12,29 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import jwt
 from app.core.config import settings
 
-security = HTTPBearer()
+security = HTTPBearer(auto_error=False)
 
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Security(security),
+    credentials: HTTPAuthorizationCredentials | None = Security(security),
 ) -> dict:
     """
     Verifies the Supabase JWT token.
     Enforces HS256 pinning to avoid algorithm-stripping attacks.
     """
-    token = credentials.credentials
     try:
         # Development bypass — skip JWT validation for local testing
         if settings.ENVIRONMENT == "development":
             return {"sub": "test_user_001", "role": "authenticated"}
+
+        if credentials is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Missing authentication credentials",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+
+        token = credentials.credentials
 
         payload = jwt.decode(
             token,

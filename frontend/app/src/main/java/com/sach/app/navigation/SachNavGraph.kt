@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -60,7 +61,10 @@ object SachRoutes {
     const val ACCOUNT_HEALTH = "account_health"
     const val AI_ANALYSIS = "ai_analysis"
     const val EVIDENCE_INPUT = "evidence_input"
+    const val EVIDENCE_INPUT_WITH_CASE = "evidence_input/{caseId}"
     const val EDIT_PROFILE = "edit_profile"
+
+    fun evidenceInput(caseId: String? = null) = caseId?.let { "evidence_input/$it" } ?: EVIDENCE_INPUT
     const val LANGUAGE_SETTINGS = "language_settings"
     const val CASE_DETAIL = "case_detail/{caseId}"
     const val SIGNAL_DETAIL = "signal_detail/{signalId}"
@@ -217,8 +221,20 @@ fun SachNavGraph() {
                 slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, tween(300))
             },
         ) {
+            val context = LocalContext.current
             AppealReviewScreen(
-                onNavigateBack = { navController.popBackStack() }
+                onNavigateBack = { navController.popBackStack() },
+                onEdit = {
+                    if (!navController.popBackStack(SachRoutes.APPEAL_GENERATOR, false)) {
+                        navController.navigate(SachRoutes.APPEAL_GENERATOR)
+                    }
+                },
+                onDownload = {
+                    downloadAppealDraft(context)
+                },
+                onShare = {
+                    shareAppealDraft(context)
+                },
             )
         }
 
@@ -265,6 +281,23 @@ fun SachNavGraph() {
         }
 
         composable(
+            SachRoutes.EVIDENCE_INPUT_WITH_CASE,
+            arguments = listOf(navArgument("caseId") { type = NavType.StringType }),
+            enterTransition = {
+                slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Up, tween(300))
+            },
+            exitTransition = {
+                slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Down, tween(300))
+            },
+        ) { backStackEntry ->
+            val caseId = backStackEntry.arguments?.getString("caseId")
+            EvidenceInputScreen(
+                onNavigateBack = { navController.popBackStack() },
+                prefilledCaseId = caseId,
+            )
+        }
+
+        composable(
             SachRoutes.CASE_DETAIL,
             arguments = listOf(navArgument("caseId") { type = NavType.StringType }),
             enterTransition = {
@@ -278,6 +311,7 @@ fun SachNavGraph() {
             CaseDetailScreen(
                 caseId = caseId,
                 onNavigateBack = { navController.popBackStack() },
+                onNavigateToEvidenceInput = { targetCaseId -> navController.navigate(SachRoutes.evidenceInput(targetCaseId)) },
             )
         }
 

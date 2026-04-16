@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sach.app.ui.components.*
+import com.sach.app.ui.i18n.tr
 import com.sach.app.ui.theme.SachTheme
 import com.sach.app.ui.theme.StatusGreen
 import com.sach.app.ui.theme.StatusGreenLight
@@ -39,10 +40,37 @@ fun AccountHealthScreen(
             .background(colors.surface),
     ) {
         SachTopAppBar(
-            title = "Account Health",
+            title = tr("Account Health"),
             showBackButton = true,
             onBackClick = onNavigateBack,
         )
+
+        if (uiState.isLoading) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = colors.primary)
+            }
+            return@Column
+        }
+
+        if (uiState.error != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = uiState.error ?: tr("Failed to load account health"),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.error,
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    SachButton(text = tr("Retry"), onClick = viewModel::refresh)
+                }
+            }
+            return@Column
+        }
 
         if (health == null) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -150,8 +178,8 @@ fun AccountHealthScreen(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.Bottom,
                     ) {
+                        val max = health.activityBaseline.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
                         health.activityBaseline.forEachIndexed { i, value ->
-                            val max = health.activityBaseline.max().toFloat()
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
@@ -169,14 +197,13 @@ fun AccountHealthScreen(
                 }
             }
 
-            // ── SACH Analysis ──
             item {
                 SachCard(accentColor = colors.primary) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.AutoAwesome, null, tint = colors.primary, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "What SACH Thinks",
+                            tr("What SACH Thinks"),
                             style = MaterialTheme.typography.titleSmall,
                             color = colors.primary,
                             fontWeight = FontWeight.Bold,
@@ -191,11 +218,10 @@ fun AccountHealthScreen(
                 }
             }
 
-            // ── Next Steps ──
             item {
                 SachCard {
                     Text(
-                        "Recommended Next Steps",
+                        tr("Recommended Next Steps"),
                         style = MaterialTheme.typography.titleSmall,
                         color = colors.onSurface,
                         fontWeight = FontWeight.Bold,
@@ -231,10 +257,9 @@ fun AccountHealthScreen(
                 }
             }
 
-            // ── Initiate Appeal CTA ──
             item {
                 SachButton(
-                    text = "Initiate Appeal",
+                    text = tr("Recommended Next Steps"),
                     onClick = onStartAppeal,
                 )
             }

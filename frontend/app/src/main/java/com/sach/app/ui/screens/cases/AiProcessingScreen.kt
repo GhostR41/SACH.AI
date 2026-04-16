@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.alpha
 import kotlinx.coroutines.delay
+import com.sach.app.ui.i18n.tr
 
 @Composable
 fun AiProcessingScreen(
@@ -87,7 +88,7 @@ fun AiProcessingScreen(
             )
             Spacer(Modifier.width(16.dp))
             Text(
-                "LegalAI Processor",
+                tr("LegalAI Processor"),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -106,7 +107,7 @@ fun AiProcessingScreen(
                     shape = CircleShape
                 ) {
                     Text(
-                        "RUNNING LEGAL ANALYSIS…",
+                        tr("RUNNING LEGAL ANALYSIS…"),
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
@@ -115,7 +116,7 @@ fun AiProcessingScreen(
                 }
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "SACH is preparing your rights explanation and formal appeal.",
+                    tr("SACH is preparing your rights explanation and formal appeal."),
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center,
                     color = colors.onSurfaceVariant
@@ -180,12 +181,12 @@ fun AiProcessingScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    "AI Compute Engine",
+                    tr("AI Compute Engine"),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.ExtraBold
                 )
                 Text(
-                    "OPTIMIZED ON AMD INSTINCT™ MI300X ACCELERATORS WITH ROCM™.",
+                    tr("OPTIMIZED ON AMD INSTINCT™ MI300X ACCELERATORS WITH ROCM™."),
                     style = MaterialTheme.typography.labelSmall,
                     fontSize = 8.sp,
                     fontWeight = FontWeight.Bold,
@@ -223,7 +224,12 @@ fun AiProcessingScreen(
                 }
                 Spacer(Modifier.height(16.dp))
                 Row(modifier = Modifier.fillMaxWidth()) {
-                    val steps = listOf("Reading your evidence", "Scanning payout history", "Mapping to Indian law", "Drafting appeal letter")
+                    val steps = listOf(
+                        tr("Reading your evidence"),
+                        tr("Scanning payout history"),
+                        tr("Mapping to Indian law"),
+                        tr("Drafting appeal letter"),
+                    )
                     steps.forEachIndexed { index, text ->
                         Text(
                             text = text,
@@ -254,25 +260,25 @@ fun AiProcessingScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     StatusRow(
-                        text = "Parsing platform warning and codes…",
+                        text = tr("Parsing platform warning and codes…"),
                         isActive = currentStep == 1,
                         isCompleted = currentStep > 1,
                         primaryColor = colors.primary
                     )
                     StatusRow(
-                        text = "Checking for hidden restrictions…",
+                        text = tr("Checking for hidden restrictions…"),
                         isActive = currentStep == 2,
                         isCompleted = currentStep > 2,
                         primaryColor = colors.primary
                     )
                     StatusRow(
-                        text = "Referencing DPDPA 2023 policy…",
+                        text = tr("Referencing DPDPA 2023 policy…"),
                         isActive = currentStep == 3,
                         isCompleted = currentStep > 3,
                         primaryColor = colors.primary
                     )
                     StatusRow(
-                        text = "Structuring appeal in legal language…",
+                        text = tr("Structuring appeal in legal language…"),
                         isActive = currentStep == 4,
                         isCompleted = currentStep > 4,
                         primaryColor = colors.primary
@@ -284,7 +290,7 @@ fun AiProcessingScreen(
 
             // Bottom Area
             Text(
-                "This may take a few seconds. You can close the app after we generate your letter; it will stay in your Document Vault.",
+                tr("This may take a few seconds. You can close the app after we generate your letter; it will stay in your Document Vault."),
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 color = colors.onSurfaceVariant,
@@ -300,7 +306,7 @@ fun AiProcessingScreen(
             ) {
                 Icon(Icons.Default.ManageSearch, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("View what SACH checks during analysis", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                Text(tr("View what SACH checks during analysis"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
             }
         }
     }

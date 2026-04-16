@@ -33,6 +33,7 @@ import com.sach.app.ui.theme.StatusAmber
 import com.sach.app.ui.theme.StatusAmberLight
 import com.sach.app.ui.theme.StatusRed
 import com.sach.app.ui.theme.StatusRedLight
+import com.sach.app.ui.i18n.tr
 import com.sach.app.viewmodel.DashboardViewModel
 
 @Composable
@@ -58,7 +59,7 @@ fun DashboardScreen(
         item {
             Column(modifier = Modifier.padding(vertical = 8.dp)) {
                 Text(
-                    text = "Good morning,",
+                    text = tr("Good morning,"),
                     style = MaterialTheme.typography.headlineSmall,
                     color = colors.onSurfaceVariant,
                 )
@@ -78,7 +79,7 @@ fun DashboardScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "All systems synced",
+                        text = tr("All systems synced"),
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.onSurfaceVariant,
                     )
@@ -109,7 +110,7 @@ fun DashboardScreen(
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "NEXT STEP",
+                            tr("NEXT STEP"),
                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
                             color = colors.onPrimaryContainer,
                         )
@@ -134,7 +135,7 @@ fun DashboardScreen(
                         color = colors.surfaceContainerLowest.copy(alpha = 0.9f),
                     ) {
                         Text(
-                            "Take Action →",
+                            tr("Take Action →"),
                             modifier = Modifier
                                 .clickable { /* TODO */ }
                                 .padding(vertical = 14.dp)
@@ -160,7 +161,7 @@ fun DashboardScreen(
                 ) {
                     Column {
                         Text(
-                            "This Week's Earnings",
+                            tr("This Week's Earnings"),
                             style = MaterialTheme.typography.labelMedium,
                             color = colors.onSurfaceVariant,
                         )
@@ -184,8 +185,8 @@ fun DashboardScreen(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {
+                    val maxEarning = uiState.weeklyEarnings.maxOfOrNull { it.amount }?.coerceAtLeast(1f) ?: 1f
                     uiState.weeklyEarnings.forEachIndexed { i, earning ->
-                        val maxEarning = uiState.weeklyEarnings.maxOf { it.amount }
                         val heightFraction = earning.amount / maxEarning
                         Box(
                             modifier = Modifier
@@ -207,7 +208,7 @@ fun DashboardScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("View Breakdown", style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+                    Text(tr("View Breakdown"), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = colors.primary, modifier = Modifier.size(20.dp))
                 }
             }
@@ -226,8 +227,8 @@ fun DashboardScreen(
                 ) {
                     Icon(Icons.Outlined.Security, null, tint = colors.primary)
                     Spacer(Modifier.height(8.dp))
-                    Text("Health Check", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                    Text("Restriction Scan", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    Text(tr("Health Check"), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                    Text(tr("Restriction Scan"), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
@@ -237,7 +238,7 @@ fun DashboardScreen(
                                 .background(StatusGreen),
                         )
                         Spacer(Modifier.width(6.dp))
-                        Text("All Clear", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = StatusGreen)
+                        Text(tr("All Clear"), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = StatusGreen)
                     }
                 }
 
@@ -248,8 +249,8 @@ fun DashboardScreen(
                 ) {
                     Icon(Icons.Filled.FolderOpen, null, tint = colors.tertiary)
                     Spacer(Modifier.height(8.dp))
-                    Text("Case History", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                    Text("Document Vault", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    Text(tr("Case History"), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                    Text(tr("Document Vault"), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Spacer(Modifier.height(12.dp))
                     Text(
                         "${uiState.filesCount} Files · ${uiState.totalSize}",
@@ -278,8 +279,8 @@ fun DashboardScreen(
                     }
                     Spacer(Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Appeal Generator", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                        Text("AI-powered legal drafting", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(tr("Appeal Generator"), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(tr("AI-powered legal drafting"), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = colors.outline)
                 }
@@ -297,13 +298,13 @@ fun DashboardScreen(
                 ) {
                     Column {
                         Text(
-                            "Collective Signal",
+                            tr("Collective Signal"),
                             style = MaterialTheme.typography.titleLarge,
                             color = colors.onSurface,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            "Community-sourced platform alerts",
+                            tr("Community-sourced platform alerts"),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant,
                         )
@@ -325,7 +326,7 @@ fun DashboardScreen(
         item {
             Spacer(Modifier.height(8.dp))
             Text(
-                "Recent Transactions",
+                tr("Recent Transactions"),
                 style = MaterialTheme.typography.titleLarge,
                 color = colors.onSurface,
                 fontWeight = FontWeight.Bold,

@@ -15,6 +15,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.sach.app.ui.i18n.tr
 
 /**
  * SACH TextField — "The Resilient Sanctuary"
@@ -49,7 +50,7 @@ fun SachTextField(
         modifier = modifier.fillMaxWidth(),
         placeholder = {
             Text(
-                text = placeholder,
+                text = tr(placeholder),
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
@@ -57,7 +58,7 @@ fun SachTextField(
         label = if (label != null) {
             {
                 Text(
-                    text = label,
+                    text = tr(label),
                     style = MaterialTheme.typography.labelMedium,
                 )
             }
@@ -76,7 +77,7 @@ fun SachTextField(
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                        contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                        contentDescription = tr(if (passwordVisible) "Hide password" else "Show password"),
                         tint = colors.onSurfaceVariant,
                     )
                 }
@@ -91,7 +92,7 @@ fun SachTextField(
         supportingText = if (supportingText != null) {
             {
                 Text(
-                    text = supportingText,
+                    text = tr(supportingText),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

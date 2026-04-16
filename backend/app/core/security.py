@@ -17,7 +17,7 @@ def verify_supabase_jwt(token: str, app_settings: Settings) -> dict:
             token,
             app_settings.SUPABASE_JWT_SECRET,
             algorithms=["HS256"],
-            audience="authenticated",
+            options={"verify_aud": False},
         )
         return payload
     except jwt.ExpiredSignatureError:

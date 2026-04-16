@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sach.app.ui.i18n.tr
 
 /**
  * SACH Top App Bar — "The Resilient Sanctuary"
@@ -52,7 +53,7 @@ fun SachTopAppBar(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = tr("Back"),
                             tint = colors.onSurface,
                         )
                     }
@@ -77,7 +78,7 @@ fun SachTopAppBar(
                 }
 
                 Text(
-                    text = title,
+                    text = tr(title),
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp,

@@ -1,12 +1,16 @@
 package com.sach.app.data.repository
 
-import com.sach.app.data.local.MockData
 import com.sach.app.data.model.*
+import com.sach.app.data.remote.EarningsAnalyzeRequest
 import com.sach.app.data.remote.SachApi
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
+import retrofit2.HttpException
 
 /**
  * Repository for authentication operations.
@@ -18,18 +22,26 @@ class AuthRepository @Inject constructor(
     private val api: SachApi
 ) {
 
-    suspend fun login(emailOrPhone: String, password: String): Result<User> {
-        // TODO: Wire to Supabase-KT auth (separate task)
-        return Result.success(MockData.currentUser)
+    suspend fun login(emailOrPhone: String, password: String): Result<User> = withContext(Dispatchers.IO) {
+        try {
+            Result.success(api.getProfile())
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
-    suspend fun signup(fullName: String, emailOrPhone: String, password: String): Result<User> {
-        // TODO: Wire to Supabase-KT auth (separate task)
-        return Result.success(MockData.currentUser.copy(fullName = fullName, email = emailOrPhone))
+    suspend fun signup(fullName: String, emailOrPhone: String, password: String): Result<User> = withContext(Dispatchers.IO) {
+        try {
+            val updatePayload = mapOf("full_name" to fullName)
+            api.updateProfile(updatePayload)
+            Result.success(api.getProfile())
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     suspend fun forgotPassword(emailOrPhone: String): Result<Boolean> {
-        return Result.success(true)
+        return Result.failure(UnsupportedOperationException("Forgot password endpoint is not available on the backend"))
     }
 
     suspend fun updateProfile(
@@ -54,66 +66,202 @@ class AuthRepository @Inject constructor(
             val user = api.getProfile()
             Result.success(user)
         } catch (e: Exception) {
-            // Fallback to local mock data if API fails
-            Result.success(MockData.currentUser)
+            Result.failure(e)
         }
     }
 
-    // Temporary non-suspend function for immediate UI requirements
-    fun getCurrentUser(): User = MockData.currentUser
+    fun getCurrentUser(): User = User()
 }
 
 /**
  * Repository for cases and appeals.
  * Cases come from the backend appeals endpoint.
- * Documents remain MockData (no backend endpoint yet).
+ * Documents are derived from live case data.
  */
 @Singleton
 class CaseRepository @Inject constructor(
     private val api: SachApi
 ) {
 
-    // Cases from MockData until backend has full case CRUD
-    fun getActiveCases(): List<Case> = MockData.activeCases
-    fun getClosedCases(): List<Case> = MockData.closedCases
+    private var cachedCases: List<Case> = emptyList()
 
-    fun getCaseById(id: String): Case? =
-        (MockData.activeCases + MockData.closedCases).find { it.id == id }
+    suspend fun refreshCases(): Result<List<Case>> = withContext(Dispatchers.IO) {
+        try {
+            val mappedCases = api.getAppeals().map { it.toCase() }
+            cachedCases = mappedCases
+            Result.success(mappedCases)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 
-    fun getDocuments(): List<Document> = MockData.documents
+    private fun currentCases(): List<Case> = cachedCases
+
+    fun getActiveCases(): List<Case> = currentCases().filterNot {
+        it.status == CaseStatus.CLOSED || it.status == CaseStatus.RESOLVED
+    }
+
+    fun getClosedCases(): List<Case> = currentCases().filter {
+        it.status == CaseStatus.CLOSED || it.status == CaseStatus.RESOLVED
+    }
+
+    fun getCaseById(id: String): Case? = currentCases().find { it.id == id }
+
+    fun getDocuments(): List<Document> = currentCases().map {
+        Document(
+            id = "doc-${it.id}",
+            title = "Appeal ${it.id}",
+            type = DocumentType.APPEAL,
+            platform = it.platform,
+            caseId = it.id,
+            createdAt = it.createdAt,
+            sizeKb = 64,
+        )
+    }
     fun getDocumentsForCase(caseId: String): List<Document> =
-        MockData.documents.filter { it.caseId == caseId }
+        getDocuments().filter { it.caseId == caseId }
+
+    private fun com.sach.app.data.remote.AppealListItem.toCase(): Case {
+        val mappedStatus = when (status?.lowercase()) {
+            "draft" -> CaseStatus.DRAFT
+            "submitted" -> CaseStatus.SUBMITTED
+            "under_review" -> CaseStatus.UNDER_REVIEW
+            "platform_replied" -> CaseStatus.PLATFORM_REPLIED
+            "resolved" -> CaseStatus.RESOLVED
+            "escalated" -> CaseStatus.ESCALATED
+            "closed" -> CaseStatus.CLOSED
+            else -> CaseStatus.UNDER_REVIEW
+        }
+
+        val created = createdAt ?: ""
+        val issue = if (mappedStatus == CaseStatus.RESOLVED || mappedStatus == CaseStatus.CLOSED) {
+            IssueType.ACCOUNT_WARNING
+        } else {
+            IssueType.HIDDEN_RESTRICTION
+        }
+
+        return Case(
+            id = id.toString(),
+            platform = GigPlatform.OTHER,
+            issueType = issue,
+            status = mappedStatus,
+            title = "Appeal #$id",
+            description = "Appeal status: ${status ?: "unknown"}",
+            createdAt = created,
+            lastUpdated = created,
+            timeline = emptyList(),
+        )
+    }
 }
 
 /**
  * Repository for earnings data.
- * Weekly breakdown remains MockData (no per-day backend endpoint).
+ * Weekly and transaction summaries are derived from live earnings history.
  * Earnings insight calls the live API.
  */
 @Singleton
 class EarningsRepository @Inject constructor(
     private val api: SachApi
 ) {
+    private var cachedEarnings: List<Earning> = emptyList()
 
-    // Per-day breakdown: MockData (backend doesn't have this granularity yet)
-    fun getWeeklyEarnings(): List<WeeklyEarning> = MockData.weeklyEarnings
-    fun getTotalWeeklyEarnings(): String = MockData.totalWeeklyEarnings
-    fun getEarningsChangePercent(): String = MockData.earningsChangePercent
-    fun getRecentTransactions(): List<Transaction> = MockData.recentTransactions
-    fun getEarningsBreakdown(): List<Earning> = MockData.earningsBreakdown
+    suspend fun refreshEarnings(): Result<List<Earning>> = withContext(Dispatchers.IO) {
+        try {
+            val mapped = api.getEarningsHistory().mapIndexed { index, item ->
+                Earning(
+                    id = item.id.toString(),
+                    platform = item.platform.toPlatform(),
+                    date = "Entry ${index + 1}",
+                    type = EarningType.PAYOUT,
+                    amount = item.amount ?: 0.0,
+                    description = "Orders: ${item.ordersCompleted ?: 0}, Hours: ${item.hoursWorked ?: 0.0}",
+                )
+            }
+            cachedEarnings = mapped
+            Result.success(mapped)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    fun getWeeklyEarnings(): List<WeeklyEarning> {
+        val values = cachedEarnings.takeLast(7).map { it.amount.toFloat() }
+        if (values.isEmpty()) {
+            return listOf(
+                WeeklyEarning("Mon", 0f),
+                WeeklyEarning("Tue", 0f),
+                WeeklyEarning("Wed", 0f),
+                WeeklyEarning("Thu", 0f),
+                WeeklyEarning("Fri", 0f),
+                WeeklyEarning("Sat", 0f),
+                WeeklyEarning("Sun", 0f),
+            )
+        }
+        val padded = values.takeLast(7).toMutableList()
+        while (padded.size < 7) padded.add(0, 0f)
+        val labels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        return labels.zip(padded).map { (day, amount) -> WeeklyEarning(day, amount) }
+    }
+
+    fun getTotalWeeklyEarnings(): String = "₹${"%.2f".format(getWeeklyEarnings().sumOf { it.amount.toDouble() })}"
+
+    fun getEarningsChangePercent(): String {
+        val weekly = getWeeklyEarnings().map { it.amount }
+        val previous = weekly.take(3).average().toFloat()
+        val recent = weekly.takeLast(3).average().toFloat()
+        if (previous == 0f) return "+0%"
+        val change = ((recent - previous) / previous) * 100f
+        return "${if (change >= 0f) "+" else ""}${"%.1f".format(change)}%"
+    }
+
+    fun getRecentTransactions(): List<Transaction> = cachedEarnings.takeLast(5).map {
+        Transaction(
+            id = it.id,
+            title = it.platform.displayName,
+            subtitle = it.description,
+            amount = "₹${"%.2f".format(it.amount)}",
+            isPositive = it.amount >= 0.0,
+            iconName = it.platform.iconName,
+        )
+    }.reversed()
+
+    fun getEarningsBreakdown(): List<Earning> = cachedEarnings
 
     fun getEarningsForPlatform(platform: GigPlatform?): List<Earning> {
-        if (platform == null) return MockData.earningsBreakdown
-        return MockData.earningsBreakdown.filter { it.platform == platform }
+        if (platform == null) return cachedEarnings
+        return cachedEarnings.filter { it.platform == platform }
     }
 
     /** Live API call — earnings anomaly analysis */
     suspend fun getEarningsInsight(): Result<EarningsInsight> = withContext(Dispatchers.IO) {
         try {
-            val insight = api.getEarningsInsight()
+            val history = runCatching { api.getEarningsHistory() }.getOrDefault(emptyList())
+            val dailyValues = if (history.isNotEmpty()) {
+                history.mapNotNull { it.amount?.toFloat() }.takeLast(30)
+            } else {
+                emptyList()
+            }
+
+            if (dailyValues.isEmpty()) {
+                return@withContext Result.failure(IllegalStateException("No earnings history available for analysis"))
+            }
+
+            val insight = api.getEarningsInsight(EarningsAnalyzeRequest(dailyEarnings = dailyValues))
             Result.success(insight)
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    private fun String?.toPlatform(): GigPlatform {
+        return when (this?.lowercase()) {
+            "swiggy" -> GigPlatform.SWIGGY
+            "zomato" -> GigPlatform.ZOMATO
+            "uber" -> GigPlatform.UBER
+            "ola" -> GigPlatform.OLA
+            "blinkit" -> GigPlatform.BLINKIT
+            "zepto" -> GigPlatform.ZEPTO
+            else -> GigPlatform.OTHER
         }
     }
 }
@@ -164,6 +312,37 @@ class AccountHealthRepository @Inject constructor(
         try {
             val health = api.getAccountHealth()
             Result.success(health)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+}
+
+/**
+ * Repository for evidence upload.
+ * Uses backend multipart upload endpoint.
+ */
+@Singleton
+class EvidenceRepository @Inject constructor(
+    private val api: SachApi
+) {
+
+    suspend fun uploadEvidence(fileName: String, fileBytes: ByteArray): Result<String> = withContext(Dispatchers.IO) {
+        try {
+            val requestBody = fileBytes.toRequestBody("application/octet-stream".toMediaTypeOrNull())
+            val filePart = MultipartBody.Part.createFormData("file", fileName, requestBody)
+            val response = api.uploadEvidence(filePart)
+            Result.success("Evidence uploaded successfully (ID: ${response.id})")
+        } catch (e: HttpException) {
+            val serverMessage = e.response()?.errorBody()?.string()?.takeIf { it.isNotBlank() }
+            val message = buildString {
+                append("Upload failed (${e.code()})")
+                if (!serverMessage.isNullOrBlank()) {
+                    append(": ")
+                    append(serverMessage)
+                }
+            }
+            Result.failure(IllegalStateException(message, e))
         } catch (e: Exception) {
             Result.failure(e)
         }

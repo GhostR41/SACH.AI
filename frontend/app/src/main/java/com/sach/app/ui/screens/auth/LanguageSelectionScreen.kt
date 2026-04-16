@@ -19,9 +19,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.sach.app.data.local.MockData
 import com.sach.app.ui.components.SachButton
+import com.sach.app.ui.i18n.tr
 import com.sach.app.viewmodel.AuthViewModel
+import com.sach.app.viewmodel.LocalizationViewModel
 
 @Composable
 fun LanguageSelectionScreen(
@@ -29,9 +30,20 @@ fun LanguageSelectionScreen(
     viewModel: AuthViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    var selectedLang by remember { mutableStateOf("en") }
+    val localizationViewModel: LocalizationViewModel = hiltViewModel()
+    val localizationState by localizationViewModel.uiState.collectAsState()
+    var selectedLang by remember(localizationState.languageCode) { mutableStateOf(localizationState.languageCode) }
     val colors = MaterialTheme.colorScheme
-    val languages = MockData.supportedLanguages
+    val languages = listOf(
+        "English" to "en",
+        "Hindi" to "hi",
+        "Tamil" to "ta",
+        "Telugu" to "te",
+        "Kannada" to "kn",
+        "Marathi" to "mr",
+        "Bengali" to "bn",
+        "Gujarati" to "gu",
+    )
 
     LaunchedEffect(uiState.languageSelected) {
         if (uiState.languageSelected) {
@@ -53,14 +65,14 @@ fun LanguageSelectionScreen(
             Spacer(modifier = Modifier.height(48.dp))
 
             Text(
-                text = "Select Your Language",
+                text = tr("Select Your Language"),
                 style = MaterialTheme.typography.headlineLarge,
                 color = colors.onSurface,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Choose a language for the app interface and generated documents.",
+                text = tr("Choose a language for the app interface and generated documents."),
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
                 color = colors.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -104,7 +116,7 @@ fun LanguageSelectionScreen(
                             if (isSelected) {
                                 Icon(
                                     imageVector = Icons.Filled.Check,
-                                    contentDescription = "Selected",
+                                    contentDescription = tr("Selected"),
                                     tint = colors.primary,
                                     modifier = Modifier.size(20.dp),
                                 )
@@ -115,7 +127,7 @@ fun LanguageSelectionScreen(
             }
 
             Text(
-                text = "You can change this later in Settings.",
+                text = tr("You can change this later in Settings."),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.outline,
                 textAlign = TextAlign.Center,
@@ -135,7 +147,7 @@ fun LanguageSelectionScreen(
                     .padding(horizontal = 24.dp, vertical = 16.dp),
             ) {
                 SachButton(
-                    text = "Continue",
+                    text = tr("Continue"),
                     onClick = { viewModel.selectLanguage(selectedLang) },
                 )
             }

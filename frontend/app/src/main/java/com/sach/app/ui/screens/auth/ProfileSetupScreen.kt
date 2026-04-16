@@ -1,5 +1,10 @@
 package com.sach.app.ui.screens.auth
 
+import android.Manifest
+import android.graphics.Bitmap
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -20,6 +26,7 @@ import com.sach.app.data.model.GigPlatform
 import com.sach.app.ui.components.SachButton
 import com.sach.app.ui.components.SachTextField
 import com.sach.app.ui.components.SachToggle
+import com.sach.app.ui.i18n.tr
 import com.sach.app.viewmodel.AuthViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -34,7 +41,22 @@ fun ProfileSetupScreen(
     var city by remember { mutableStateOf("") }
     var whatsAppOptIn by remember { mutableStateOf(true) }
     var platformDropdownExpanded by remember { mutableStateOf(false) }
+    var avatarBitmap by remember { mutableStateOf<Bitmap?>(null) }
     val colors = MaterialTheme.colorScheme
+
+    val cameraPreviewLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bitmap: Bitmap? ->
+        avatarBitmap = bitmap
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            cameraPreviewLauncher.launch(null)
+        }
+    }
 
     LaunchedEffect(uiState.profileSaved) {
         if (uiState.profileSaved) {
@@ -57,13 +79,13 @@ fun ProfileSetupScreen(
             Spacer(modifier = Modifier.height(48.dp))
 
             Text(
-                text = "Complete Your Profile",
+                text = tr("Complete Your Profile"),
                 style = MaterialTheme.typography.headlineLarge,
                 color = colors.onSurface,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Help us personalize SACH for you.",
+                text = tr("Help us personalize SACH for you."),
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
                 color = colors.onSurfaceVariant,
             )
@@ -76,19 +98,29 @@ fun ProfileSetupScreen(
                     .size(96.dp)
                     .clip(CircleShape)
                     .background(colors.surfaceContainerHigh)
-                    .clickable { /* TODO: Image picker */ },
+                    .clickable {
+                        cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                    },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    imageVector = Icons.Filled.CameraAlt,
-                    contentDescription = "Add photo",
-                    tint = colors.outline,
-                    modifier = Modifier.size(32.dp),
-                )
+                if (avatarBitmap != null) {
+                    Image(
+                        bitmap = avatarBitmap!!.asImageBitmap(),
+                        contentDescription = "Profile photo",
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Filled.CameraAlt,
+                        contentDescription = "Add photo",
+                        tint = colors.outline,
+                        modifier = Modifier.size(32.dp),
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Add Photo",
+                text = tr("Add Photo"),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.primary,
             )
@@ -99,8 +131,8 @@ fun ProfileSetupScreen(
             SachTextField(
                 value = fullName,
                 onValueChange = { fullName = it },
-                placeholder = "Full Name",
-                label = "Personal Info",
+                placeholder = tr("Full Name"),
+                label = tr("Personal Info"),
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -113,8 +145,8 @@ fun ProfileSetupScreen(
                 SachTextField(
                     value = selectedPlatform.displayName,
                     onValueChange = {},
-                    placeholder = "Select Platform",
-                    label = "Primary Gig Platform",
+                    placeholder = tr("Select Platform"),
+                    label = tr("Primary Gig Platform"),
                     modifier = Modifier.menuAnchor(),
                 )
                 ExposedDropdownMenu(
@@ -139,8 +171,8 @@ fun ProfileSetupScreen(
             SachTextField(
                 value = city,
                 onValueChange = { city = it },
-                placeholder = "City",
-                label = "Location",
+                placeholder = tr("City"),
+                label = tr("Location"),
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -148,8 +180,8 @@ fun ProfileSetupScreen(
             // ── WhatsApp toggle ──
             com.sach.app.ui.components.SachCard(elevated = false) {
                 SachToggle(
-                    label = "WhatsApp Updates",
-                    subtitle = "Receive case alerts and updates via WhatsApp",
+                    label = tr("WhatsApp Updates"),
+                    subtitle = tr("Receive case alerts and updates via WhatsApp"),
                     checked = whatsAppOptIn,
                     onCheckedChange = { whatsAppOptIn = it },
                     modifier = Modifier.padding(0.dp),
@@ -171,7 +203,7 @@ fun ProfileSetupScreen(
                     .padding(horizontal = 24.dp, vertical = 16.dp),
             ) {
                 SachButton(
-                    text = "Save & Continue",
+                    text = tr("Save & Continue"),
                     onClick = {
                         viewModel.saveProfile(fullName, selectedPlatform, city, whatsAppOptIn)
                     },

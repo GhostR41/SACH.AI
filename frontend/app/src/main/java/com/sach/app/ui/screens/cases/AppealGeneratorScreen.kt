@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sach.app.data.model.IssueType
 import com.sach.app.ui.components.*
+import com.sach.app.ui.i18n.tr
 import com.sach.app.ui.theme.StatusAmber
 import com.sach.app.ui.theme.StatusAmberLight
 import com.sach.app.ui.theme.StatusRed
@@ -29,12 +30,19 @@ fun AppealGeneratorScreen(
 ) {
     val colors = MaterialTheme.colorScheme
     var selectedIssue by remember { mutableStateOf<IssueType?>(null) }
+    val issueCategories = listOf(
+        Triple(IssueType.HIDDEN_RESTRICTION, tr("Your orders or trips suddenly dropped without explanation"), "High"),
+        Triple(IssueType.ACCOUNT_WARNING, tr("You received a warning or notice on your account"), "Medium"),
+        Triple(IssueType.PENALTY, tr("An unfair fine or deduction was applied to your earnings"), "High"),
+        Triple(IssueType.PAYOUT_ISSUE, tr("Missing, delayed, or incorrect payout amounts"), "Medium"),
+        Triple(IssueType.ORDER_DROP, tr("Sudden decrease in order/trip assignments"), "Medium"),
+    )
 
     Column(
         modifier = Modifier.fillMaxSize().background(colors.surface),
     ) {
         SachTopAppBar(
-            title = "Appeal Generator",
+            title = tr("Appeal Generator"),
             showBackButton = true,
             onBackClick = onNavigateBack,
         ) {
@@ -48,28 +56,20 @@ fun AppealGeneratorScreen(
             // ── Step Title ──
             item {
                 Text(
-                    "Identify the Issue",
+                    tr("Identify the Issue"),
                     style = MaterialTheme.typography.headlineMedium,
                     color = colors.onSurface,
                     fontWeight = FontWeight.ExtraBold,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Select the type of issue you're experiencing. SACH will guide you through building a legally sound appeal.",
+                    tr("Select the type of issue you're experiencing. SACH will guide you through building a legally sound appeal."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )
             }
 
             // ── Issue Type Cards ──
-            val issueCategories = listOf(
-                Triple(IssueType.HIDDEN_RESTRICTION, "Your orders or trips suddenly dropped without explanation", "High"),
-                Triple(IssueType.ACCOUNT_WARNING, "You received a warning or notice on your account", "Medium"),
-                Triple(IssueType.PENALTY, "An unfair fine or deduction was applied to your earnings", "High"),
-                Triple(IssueType.PAYOUT_ISSUE, "Missing, delayed, or incorrect payout amounts", "Medium"),
-                Triple(IssueType.ORDER_DROP, "Sudden decrease in order/trip assignments", "Medium"),
-            )
-
             items(issueCategories) { (issueType, description, severity) ->
                 val isSelected = selectedIssue == issueType
                 SachCard(
@@ -112,13 +112,13 @@ fun AppealGeneratorScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    issueType.displayName,
+                                    tr(issueType.displayName),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = colors.onSurface,
                                     fontWeight = FontWeight.Bold,
                                 )
                                 SachBadge(
-                                    text = severity,
+                                    text = tr(severity),
                                     backgroundColor = if (severity == "High") StatusRedLight else StatusAmberLight,
                                     textColor = if (severity == "High") StatusRed else StatusAmber,
                                 )
@@ -138,7 +138,7 @@ fun AppealGeneratorScreen(
             item {
                 Spacer(Modifier.height(8.dp))
                 SachButton(
-                    text = "Next →",
+                    text = tr("Next →"),
                     onClick = onNavigateNext,
                     enabled = selectedIssue != null,
                 )

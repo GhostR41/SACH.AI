@@ -6,7 +6,9 @@ from typing import Any
 
 from app.api.deps import get_db_session
 from app.core.auth import get_current_user_id
+from app.core.config import settings
 from app.db.models import User
+from app.domain.auth.services import AuthService
 
 router = APIRouter()
 
@@ -25,6 +27,15 @@ class UserResponse(BaseModel):
     platform_ids: dict[str, Any] | None = None
 
     model_config = {"from_attributes": True}
+
+
+class VerifyTokenRequest(BaseModel):
+    token: str
+
+
+class VerifyTokenResponse(BaseModel):
+    user_id: str
+    email: str | None = None
 
 
 @router.get("/profile", status_code=status.HTTP_200_OK, response_model=UserResponse)
@@ -63,3 +74,10 @@ async def update_profile(
     await db.commit()
     await db.refresh(user)
     return user
+
+
+@router.post("/verify", status_code=status.HTTP_200_OK, response_model=VerifyTokenResponse)
+async def verify_token_contract(payload: VerifyTokenRequest):
+    """Contract endpoint used by tests to validate JWT decoding behavior."""
+    claims = AuthService(settings).verify_token(payload.token)
+    return VerifyTokenResponse(user_id=claims.user_id, email=claims.email)

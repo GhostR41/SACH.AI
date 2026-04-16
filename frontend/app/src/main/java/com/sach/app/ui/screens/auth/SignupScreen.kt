@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sach.app.ui.components.SachButton
 import com.sach.app.ui.components.SachTextField
+import com.sach.app.ui.i18n.tr
 import com.sach.app.ui.theme.ManropeFontFamily
 import com.sach.app.viewmodel.AuthViewModel
 
@@ -83,14 +84,14 @@ fun SignupScreen(
         Spacer(modifier = Modifier.height(28.dp))
 
         Text(
-            text = "Create Your Account",
+            text = tr("Create Your Account"),
             style = MaterialTheme.typography.headlineLarge,
             color = colors.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Join thousands of gig workers\nprotecting their rights.",
+            text = tr("Join thousands of gig workers\nprotecting their rights."),
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -102,20 +103,20 @@ fun SignupScreen(
         SachTextField(
             value = fullName,
             onValueChange = { fullName = it },
-            placeholder = "Full Name",
-            label = "Your Details",
+            placeholder = tr("Full Name"),
+            label = tr("Your Details"),
         )
         Spacer(modifier = Modifier.height(12.dp))
         SachTextField(
             value = emailOrPhone,
             onValueChange = { emailOrPhone = it },
-            placeholder = "Phone or Email",
+            placeholder = tr("Phone or Email"),
         )
         Spacer(modifier = Modifier.height(12.dp))
         SachTextField(
             value = password,
             onValueChange = { password = it },
-            placeholder = "Password",
+            placeholder = tr("Password"),
             isPassword = true,
         )
 
@@ -127,7 +128,7 @@ fun SignupScreen(
         Spacer(modifier = Modifier.height(28.dp))
 
         SachButton(
-            text = "Sign Up",
+            text = tr("Sign Up"),
             onClick = { viewModel.signup(fullName, emailOrPhone, password) },
             loading = uiState.isLoading,
         )
@@ -136,7 +137,7 @@ fun SignupScreen(
 
         TextButton(onClick = onNavigateToLogin) {
             Text(
-                text = "Already have an account? Sign in",
+                text = tr("Already have an account? Sign in"),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.primary,
             )

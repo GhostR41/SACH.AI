@@ -185,7 +185,7 @@ data class CollectiveSignal(
     @SerialName("signal_type")
     val signalType: String? = null,
 
-    // --- UI convenience fields (populated by MockData, ignored by backend JSON) ---
+    // --- UI convenience fields (optional display-only values) ---
     val title: String = "",
     val regionLabel: String = "",
     val detectedDate: String = "",
@@ -228,16 +228,16 @@ data class AnomalyItem(
 
 @Serializable
 data class AccountHealth(
-    @SerialName("riskIndex")
+    @SerialName("risk_index")
     val riskIndex: Int,
-    @SerialName("orderDropPercent")
+    @SerialName("order_drop_percent")
     val orderDropPercent: String,
-    @SerialName("reachScore")
+    @SerialName("reach_score")
     val reachScore: Int,
-    @SerialName("activityBaseline")
+    @SerialName("activity_baseline")
     val activityBaseline: List<Int>,
-    @SerialName("sachAnalysis")
+    @SerialName("sach_analysis")
     val sachAnalysis: String,
-    @SerialName("nextSteps")
+    @SerialName("next_steps")
     val nextSteps: List<String>,
 )

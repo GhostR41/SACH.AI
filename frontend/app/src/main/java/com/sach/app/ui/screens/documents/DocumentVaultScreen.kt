@@ -18,6 +18,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.sach.app.data.model.Document
 import com.sach.app.data.model.DocumentType
 import com.sach.app.ui.components.*
+import com.sach.app.ui.i18n.tr
 import com.sach.app.viewmodel.DocumentsViewModel
 
 @Composable
@@ -33,7 +34,7 @@ fun DocumentVaultScreen(
             .fillMaxSize()
             .background(colors.surface),
     ) {
-        SachTopAppBar(title = "Document Vault", showAvatar = true)
+        SachTopAppBar(title = tr("Document Vault"), showAvatar = true)
 
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
@@ -44,7 +45,7 @@ fun DocumentVaultScreen(
                 SachSearchBar(
                     query = uiState.searchQuery,
                     onQueryChange = { viewModel.search(it) },
-                    placeholder = "Search documents...",
+                    placeholder = tr("Search documents..."),
                     leadingIcon = Icons.Filled.Search,
                 )
             }
@@ -55,9 +56,9 @@ fun DocumentVaultScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    PlatformFilterChip(label = "All", selected = true, onClick = {})
-                    PlatformFilterChip(label = "Appeals", selected = false, onClick = {})
-                    PlatformFilterChip(label = "Evidence", selected = false, onClick = {})
+                    PlatformFilterChip(label = tr("All"), selected = true, onClick = {})
+                    PlatformFilterChip(label = tr("Appeals"), selected = false, onClick = {})
+                    PlatformFilterChip(label = tr("Evidence"), selected = false, onClick = {})
                 }
             }
 
@@ -69,7 +70,7 @@ fun DocumentVaultScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Column {
-                            Text("Total Documents", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                            Text(tr("Total Documents"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                             Text(
                                 "${uiState.documents.size}",
                                 style = MaterialTheme.typography.headlineSmall,
@@ -78,7 +79,7 @@ fun DocumentVaultScreen(
                             )
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text("Total Size", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                            Text(tr("Total Size"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                             Text(
                                 "${uiState.documents.sumOf { it.sizeKb }} KB",
                                 style = MaterialTheme.typography.headlineSmall,
@@ -93,7 +94,7 @@ fun DocumentVaultScreen(
             // ── Upload Evidence CTA ──
             item {
                 SachButton(
-                    text = "Upload Evidence",
+                    text = tr("Upload Evidence"),
                     onClick = onNavigateToEvidenceInput,
                 )
             }
@@ -101,7 +102,7 @@ fun DocumentVaultScreen(
             // ── Document List ──
             item {
                 Text(
-                    "Recent Documents",
+                    tr("Recent Documents"),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.onSurface,
                     fontWeight = FontWeight.Bold,
